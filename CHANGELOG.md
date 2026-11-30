@@ -1,4 +1,10 @@
+# Changelog
 
+## [0.2.3](https://github.com/mngroups/mono-ui/compare/v0.2.2...v0.2.3) (2026-11-30)
+
+### Fixed
+
+* layer DropdownMenu above the desktop sidebar ([#6](https://github.com/mngroups/mono-ui/issues/6)) ([35dd24f](https://github.com/mngroups/mono-ui/commit/35dd24f3a9e24df51d2d7cfe67867c4d0ec70bcc))
 
 ## [0.2.2](///compare/v0.2.1...v0.2.2) (2026-11-22)
 
