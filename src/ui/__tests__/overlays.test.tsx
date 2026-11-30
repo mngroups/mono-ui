@@ -148,6 +148,28 @@ describe("DropdownMenu", () => {
     expect(screen.getByText("Sub item")).toBeInTheDocument();
     expect(screen.getByText("⌘P")).toHaveAttribute("data-slot", "dropdown-menu-shortcut");
   });
+
+  it("layers the menu above the desktop sidebar (z-3000), like Popover and Select", () => {
+    render(
+      <DropdownMenu open>
+        <DropdownMenuTrigger>Menu</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuSub open>
+            <DropdownMenuSubTrigger>Lainnya</DropdownMenuSubTrigger>
+            <DropdownMenuSubContent>
+              <DropdownMenuItem>Sub item</DropdownMenuItem>
+            </DropdownMenuSubContent>
+          </DropdownMenuSub>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    );
+
+    for (const slot of ["dropdown-menu-content", "dropdown-menu-sub-content"]) {
+      const layer = document.querySelector(`[data-slot="${slot}"]`);
+      expect(layer).toHaveClass("z-[10000]");
+      expect(layer).not.toHaveClass("z-50");
+    }
+  });
 });
 
 describe("Select", () => {
