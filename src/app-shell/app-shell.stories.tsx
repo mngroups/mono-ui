@@ -16,6 +16,7 @@ import { type MouseEvent, useState } from "react";
 
 import { mobileStory } from "../../.storybook/docs/mobile";
 import { PageHeader } from "../page-header/page-header.js";
+import { Button } from "../ui/button.js";
 import { AppShell } from "./app-shell.js";
 import type { AppShellEntry, AppShellLinkProps, AppShellNavItem } from "./types.js";
 
@@ -164,4 +165,26 @@ export const Loading: Story = {
 export const Mobile: Story = {
   ...mobileStory,
   render: () => <Shell initialPath="/dashboard" bottomNav={BOTTOM_NAV} />,
+};
+
+const BellAction = () => (
+  <Button variant="ghost" size="icon" aria-label="Notifikasi" className="relative">
+    <Bell className="size-5" />
+    <span className="absolute top-1 right-1 flex size-4 items-center justify-center rounded-full bg-destructive text-[10px] font-medium text-white">
+      3
+    </span>
+  </Button>
+);
+
+/** `headerActions` adds a slim top bar with the actions at the right, e.g. a notification bell with a badge. */
+export const WithHeaderActions: Story = {
+  render: () => <Shell initialPath="/dashboard" headerActions={<BellAction />} />,
+};
+
+/** On a phone the same bar sits above the page, above the bottom tab bar's content. */
+export const MobileWithHeaderActions: Story = {
+  ...mobileStory,
+  render: () => (
+    <Shell initialPath="/dashboard" bottomNav={BOTTOM_NAV} headerActions={<BellAction />} />
+  ),
 };

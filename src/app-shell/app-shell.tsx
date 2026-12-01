@@ -69,6 +69,11 @@ export type AppShellProps = {
   /** Desktop open state (controlled). */
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /**
+   * Actions at the top right, e.g. a notification bell. Renders in a slim top bar
+   * above the page area (desktop and mobile). Omit it and no bar is rendered.
+   */
+  headerActions?: ReactNode;
   className?: string;
   children: ReactNode;
 };
@@ -97,6 +102,7 @@ export function AppShell({
   defaultOpen,
   open,
   onOpenChange,
+  headerActions,
   className,
   children,
 }: AppShellProps) {
@@ -143,9 +149,18 @@ export function AppShell({
         appVersion={appVersion}
       />
       <div className="relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-background">
+        {headerActions && (
+          <header
+            data-slot="app-shell-header"
+            className="flex h-12 shrink-0 items-center justify-end gap-2 border-b border-border bg-background px-4 pt-safe md:h-14 md:px-6"
+          >
+            {headerActions}
+          </header>
+        )}
         <main
           className={cn(
-            "scrollbar-modern relative min-h-0 w-full flex-1 overflow-y-auto pt-safe pb-safe",
+            "scrollbar-modern relative min-h-0 w-full flex-1 overflow-y-auto pb-safe",
+            !headerActions && "pt-safe",
             showBottomNav && "max-md:pb-(--mobile-bottom-nav-height)"
           )}
         >

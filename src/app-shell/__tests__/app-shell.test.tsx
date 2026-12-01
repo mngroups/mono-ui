@@ -418,3 +418,30 @@ describe("userInitials", () => {
     expect(userInitials("Siti")).toBe("S");
   });
 });
+
+describe("AppShell headerActions", () => {
+  it("renders no top bar by default", () => {
+    const { container } = renderShell();
+    expect(container.querySelector('[data-slot="app-shell-header"]')).toBeNull();
+    expect(screen.getByText("Isi halaman").closest("main")).toHaveClass("pt-safe");
+  });
+
+  it("renders the actions in a top bar above the page on desktop", () => {
+    const { container } = renderShell({ headerActions: <button type="button">Notifikasi</button> });
+    const header = container.querySelector('[data-slot="app-shell-header"]') as HTMLElement;
+    expect(within(header).getByRole("button", { name: "Notifikasi" })).toBeInTheDocument();
+    expect(header).toHaveClass("justify-end", "pt-safe");
+    const main = screen.getByText("Isi halaman").closest("main") as HTMLElement;
+    expect(main).not.toHaveClass("pt-safe");
+    expect(header.compareDocumentPosition(main) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("renders the actions on mobile too", () => {
+    mobile.value = true;
+    renderShell({
+      bottomNav: BOTTOM_NAV,
+      headerActions: <button type="button">Notifikasi</button>,
+    });
+    expect(screen.getByRole("button", { name: "Notifikasi" })).toBeInTheDocument();
+  });
+});
