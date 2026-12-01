@@ -152,9 +152,11 @@ export function AppShell({
         {headerActions && (
           <header
             data-slot="app-shell-header"
-            className="flex h-12 shrink-0 items-center justify-end gap-2 border-b border-border bg-background px-4 pt-safe md:h-14 md:px-6"
+            className="shrink-0 border-b border-border bg-background pt-safe"
           >
-            {headerActions}
+            <div className="flex h-12 items-center justify-end gap-2 px-4 md:h-14 md:px-6">
+              {headerActions}
+            </div>
           </header>
         )}
         <main

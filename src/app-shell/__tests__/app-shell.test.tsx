@@ -430,7 +430,9 @@ describe("AppShell headerActions", () => {
     const { container } = renderShell({ headerActions: <button type="button">Notifikasi</button> });
     const header = container.querySelector('[data-slot="app-shell-header"]') as HTMLElement;
     expect(within(header).getByRole("button", { name: "Notifikasi" })).toBeInTheDocument();
-    expect(header).toHaveClass("justify-end", "pt-safe");
+    expect(header).toHaveClass("pt-safe");
+    expect(header.className).not.toMatch(/(^|\s)(md:)?h-\d+/);
+    expect(header.firstElementChild).toHaveClass("h-12", "justify-end");
     const main = screen.getByText("Isi halaman").closest("main") as HTMLElement;
     expect(main).not.toHaveClass("pt-safe");
     expect(header.compareDocumentPosition(main) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
