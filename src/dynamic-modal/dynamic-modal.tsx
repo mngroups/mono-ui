@@ -138,7 +138,8 @@ export function DynamicModal({
             data-testid={testId}
             className={cn(
               "max-h-[90vh] w-full",
-              mobileFullHeight && "md:flex md:flex-col",
+              // Desktop: header and footer stay put while a long body scrolls inside the dialog.
+              "md:flex md:flex-col",
               pinnedChrome &&
                 "max-md:flex max-md:max-h-none max-md:min-h-0 max-md:flex-1 max-md:flex-col",
               "md:rounded-2xl md:bg-card md:p-6 md:shadow-xl"
@@ -183,6 +184,7 @@ export function DynamicModal({
               <div
                 className={cn(
                   "space-y-4",
+                  "md:-mx-6 md:min-h-0 md:flex-1 md:overflow-y-auto md:px-6",
                   mobileFullHeight && "flex min-h-0 flex-1 flex-col space-y-0",
                   pinnedChrome &&
                     "max-md:-mx-6 max-md:min-h-0 max-md:flex-1 max-md:overflow-y-auto max-md:px-6"

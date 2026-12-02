@@ -4,6 +4,7 @@
 
 ### Fixed
 
+* `DynamicModal` on desktop: a long body scrolls inside the dialog and `StickyFormFooter surface="modal"` stays pinned at its bottom, instead of the actions falling below the dialog.
 * `DatePicker` `disablePast` and `YearPicker` default `maxYear` follow the `UiConfigProvider` `timeZone` (default WITA, unchanged), matching the Calendar "today" marker.
 * `DynamicModal`: without pinned chrome the mobile sheet is capped at 92dvh and scrolls, so a long form no longer pushes its buttons off screen.
 

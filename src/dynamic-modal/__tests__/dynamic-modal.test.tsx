@@ -120,6 +120,21 @@ describe("DynamicModal", () => {
     expect(screen.queryByRole("button", { name: "Batal" })).not.toBeInTheDocument();
   });
 
+  it("scrolls a long body inside the dialog on desktop, keeping header and footer", () => {
+    render(
+      <DynamicModal open onOpenChange={vi.fn()} title="Form" testId="modal" onConfirm={vi.fn()}>
+        <p>Isi panjang</p>
+      </DynamicModal>
+    );
+    const dialog = screen.getByTestId("modal");
+    expect(dialog).toHaveClass("md:flex", "md:flex-col", "max-h-[90vh]");
+    expect(screen.getByText("Isi panjang").parentElement).toHaveClass(
+      "md:min-h-0",
+      "md:flex-1",
+      "md:overflow-y-auto"
+    );
+  });
+
   it("caps and scrolls the whole sheet on mobile when the chrome is not pinned", () => {
     render(
       <DynamicModal open onOpenChange={vi.fn()} title="Form" testId="modal">
