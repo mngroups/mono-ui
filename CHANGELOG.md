@@ -4,6 +4,7 @@
 
 ### Fixed
 
+* `DatePicker` `disablePast` and `YearPicker` default `maxYear` follow the `UiConfigProvider` `timeZone` (default WITA, unchanged), matching the Calendar "today" marker.
 * `DynamicModal`: without pinned chrome the mobile sheet is capped at 92dvh and scrolls, so a long form no longer pushes its buttons off screen.
 
 ### Added
@@ -17,6 +18,7 @@
 
 ### Fixed
 
+* `DatePicker` `disablePast` and `YearPicker` default `maxYear` follow the `UiConfigProvider` `timeZone` (default WITA, unchanged), matching the Calendar "today" marker.
 * layer DropdownMenu above the desktop sidebar ([#6](https://github.com/mngroups/mono-ui/issues/6)) ([35dd24f](https://github.com/mngroups/mono-ui/commit/35dd24f3a9e24df51d2d7cfe67867c4d0ec70bcc))
 
 ## [0.2.2](///compare/v0.2.1...v0.2.2) (2026-11-22)

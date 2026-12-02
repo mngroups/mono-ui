@@ -37,7 +37,7 @@ function latestEnabledDay(today: Date, disabled: CalendarProps["disabled"]): Dat
 
 /**
  * Month grid for picking a single day, several days or a range (react-day-picker v9, MoNo styling).
- * "Today" is the WITA calendar day, and a footer button jumps back to the current month.
+ * "Today" is the calendar day in the configured time zone (`UiConfigProvider` `timeZone`, default WITA), and a footer button jumps back to the current month.
  * All `DayPicker` props pass through (`mode`, `selected`, `onSelect`, `disabled`, `numberOfMonths`, …).
  * Usually wrapped by `DatePickerBase` or `DateRangePicker` rather than used on its own.
  */
@@ -53,8 +53,8 @@ function Calendar({
   onMonthChange,
   ...props
 }: CalendarProps) {
-  // "Today" is the WITA calendar day, not the browser's, so the highlight and the
-  // footer button agree with the WITA-based H-1 caps the pickers pass in.
+  // "Today" is the calendar day in the configured time zone (UiConfigProvider
+  // `timeZone`, default WITA), so the highlight, footer button and pickers agree.
   const configuredToday = useConfiguredToday();
   const today = props.today ?? configuredToday;
   // Own the visible month (unless the caller controls it) so the footer button

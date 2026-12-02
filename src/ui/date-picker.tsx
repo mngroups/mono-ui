@@ -1,11 +1,12 @@
 "use client";
 
 import { useIsMobile } from "@mono/hooks";
-import { cn, witaDateString, witaDateToLocalDate } from "@mono/utils";
+import { cn } from "@mono/utils";
 import dayjs from "@mono/utils/dayjs";
 import { CalendarIcon } from "lucide-react";
 import * as React from "react";
 import { type Control, Controller, type FieldValues, type Path } from "react-hook-form";
+import { useConfiguredToday } from "../config/use-configured-today.js";
 import { DynamicModal } from "../dynamic-modal/dynamic-modal.js";
 import { Calendar } from "./calendar.js";
 import { PlainButton } from "./plain-button.js";
@@ -22,7 +23,7 @@ interface DatePickerBaseProps {
   placeholder?: string;
   /** Disable the trigger. */
   disabled?: boolean;
-  /** Disable days before today (WITA). */
+  /** Disable days before today in the configured time zone (`UiConfigProvider` `timeZone`, default WITA). */
   disablePast?: boolean;
   /** Error state: red border, like the floating inputs. */
   invalid?: boolean;
@@ -47,13 +48,12 @@ function DatePickerBase({
   testId,
 }: DatePickerBaseProps) {
   const isMobile = useIsMobile();
+  const configuredToday = useConfiguredToday();
   const [open, setOpen] = React.useState(false);
 
   const parsed = value ? dayjs(value) : undefined;
   const selectedDate = parsed?.isValid() ? parsed.toDate() : undefined;
-  const disabledMatcher = disablePast
-    ? { before: witaDateToLocalDate(witaDateString()) }
-    : undefined;
+  const disabledMatcher = disablePast ? { before: configuredToday } : undefined;
 
   const triggerButton = (
     <PlainButton

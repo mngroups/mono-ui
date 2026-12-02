@@ -1,9 +1,10 @@
 "use client";
 
 import { useIsMobile } from "@mono/hooks";
-import { cn, witaNow } from "@mono/utils";
+import { cn } from "@mono/utils";
 import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
+import { useConfiguredToday } from "../config/use-configured-today.js";
 import { DynamicModal } from "../dynamic-modal/dynamic-modal.js";
 import { PlainButton } from "./plain-button.js";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover.js";
@@ -15,7 +16,7 @@ interface YearPickerProps {
   year: number;
   /** Years before this are shown disabled. */
   minYear?: number;
-  /** Years after this are shown disabled. Defaults to the current WITA year. */
+  /** Years after this are shown disabled. Defaults to the current year in the configured time zone (`UiConfigProvider` `timeZone`, default WITA). */
   maxYear?: number;
   /** Called with the picked year; the picker then closes. */
   onSelectYear: (year: number) => void;
@@ -37,13 +38,15 @@ const pageStartOf = (year: number) => year - (year % PAGE_SIZE);
 export function YearPicker({
   year,
   minYear = -Infinity,
-  maxYear = witaNow().year(),
+  maxYear: maxYearProp,
   onSelectYear,
   align = "end",
   sideOffset,
   title = "Pilih tahun",
 }: YearPickerProps) {
   const isMobile = useIsMobile();
+  const configuredYear = useConfiguredToday().getFullYear();
+  const maxYear = maxYearProp ?? configuredYear;
   const [open, setOpen] = useState(false);
   const [pageStart, setPageStart] = useState(() => pageStartOf(year));
 

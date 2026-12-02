@@ -58,7 +58,7 @@ export const WithValue: Story = {
   args: { value: "2026-11-18" },
 };
 
-/** `disablePast` blocks days before today (WITA), e.g. for planning a unit's service date. */
+/** `disablePast` blocks days before today in the configured time zone (`UiConfigProvider` `timeZone`, default WITA), e.g. for planning a unit's service date. */
 export const DisablePast: Story = {
   args: { label: "Jadwal servis unit", disablePast: true },
 };
