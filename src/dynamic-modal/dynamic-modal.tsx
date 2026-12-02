@@ -117,7 +117,10 @@ export function DynamicModal({
           style={{ zIndex: contentZ }}
           className={cn(
             "fixed inset-x-0 bottom-0 rounded-t-3xl bg-card p-6 pb-[calc(var(--safe-bottom)+1.5rem)] shadow-xl",
-            pinnedChrome && "max-md:flex max-md:max-h-[92dvh] max-md:flex-col",
+            pinnedChrome
+              ? "max-md:flex max-md:max-h-[92dvh] max-md:flex-col"
+              : // Without pinned chrome the whole sheet scrolls, so a long form never hides its buttons.
+                "max-md:max-h-[92dvh] max-md:overflow-y-auto",
             mobileFullHeight &&
               "max-md:top-0 max-md:max-h-none max-md:rounded-none max-md:pt-[calc(var(--safe-top)+0.75rem)]",
             "md:inset-0 md:flex md:items-center md:justify-center md:bg-transparent md:p-0"

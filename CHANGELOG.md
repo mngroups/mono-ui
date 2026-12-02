@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+* `DynamicModal`: without pinned chrome the mobile sheet is capped at 92dvh and scrolls, so a long form no longer pushes its buttons off screen.
+
 ### Added
 
 * `AppShellNavItem.badge` shows a count on a mobile bottom-nav tab (hidden at 0, capped at "9+").

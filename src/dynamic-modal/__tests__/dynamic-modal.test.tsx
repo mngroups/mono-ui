@@ -120,6 +120,17 @@ describe("DynamicModal", () => {
     expect(screen.queryByRole("button", { name: "Batal" })).not.toBeInTheDocument();
   });
 
+  it("caps and scrolls the whole sheet on mobile when the chrome is not pinned", () => {
+    render(
+      <DynamicModal open onOpenChange={vi.fn()} title="Form" testId="modal">
+        <p>Isi panjang</p>
+      </DynamicModal>
+    );
+    const sheet = screen.getByTestId("modal").parentElement as HTMLElement;
+    expect(sheet).toHaveClass("max-md:max-h-[92dvh]", "max-md:overflow-y-auto");
+    expect(sheet).not.toHaveClass("max-md:flex-col");
+  });
+
   it("renders the full-height layout without the flag", () => {
     render(
       <DynamicModal open onOpenChange={vi.fn()} title="Form" mobileFullHeight testId="modal" />
