@@ -23,6 +23,20 @@ describe("UiConfigProvider", () => {
     expect(screen.getByText("true")).toBeInTheDocument();
   });
 
+  it("defaults timeZone to Asia/Makassar and accepts local", () => {
+    function Zone() {
+      return <span>{useUiConfig().timeZone}</span>;
+    }
+    const { rerender } = render(<Zone />);
+    expect(screen.getByText("Asia/Makassar")).toBeInTheDocument();
+    rerender(
+      <UiConfigProvider timeZone="local">
+        <Zone />
+      </UiConfigProvider>
+    );
+    expect(screen.getByText("local")).toBeInTheDocument();
+  });
+
   it("lets a component prop override the provider", () => {
     const { container } = render(
       <UiConfigProvider mobileNavV2>

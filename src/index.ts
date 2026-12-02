@@ -8,6 +8,7 @@ export * from "./app-shell/mobile-bottom-nav.js";
 export type * from "./app-shell/types.js";
 export { default as ChatInput } from "./chat-input/chat-input.js";
 export * from "./config/ui-config.js";
+export * from "./config/use-configured-today.js";
 export * from "./data-not-available/data-not-available.js";
 export * from "./data-table/base-table.js";
 export {

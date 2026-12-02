@@ -8,6 +8,7 @@
 
 ### Added
 
+* `UiConfigProvider` takes `timeZone` (`"local"` or an IANA name, default `"Asia/Makassar"`). The Calendar's "today" marker follows it via the new `useConfiguredToday()` hook; `"local"` uses the viewer's browser date.
 * `AppShellNavItem.badge` shows a count on a mobile bottom-nav tab (hidden at 0, capped at "9+").
 * The desktop sidebar footer shows `user.description` (e.g. a role) under the name, not only in the account menu.
 * `AppShell` accepts an optional `headerActions` slot (e.g. a notification bell). It renders in a slim top bar at the top right of the content area, on desktop and mobile. Without it no bar is rendered and the layout is unchanged.

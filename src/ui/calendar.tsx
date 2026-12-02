@@ -1,10 +1,10 @@
 "use client";
 
-import { useWitaTodayDate } from "@mono/hooks";
 import { cn } from "@mono/utils";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import * as React from "react";
 import { DayPicker, dateMatchModifiers } from "react-day-picker";
+import { useConfiguredToday } from "../config/use-configured-today.js";
 import { PlainButton } from "./plain-button.js";
 
 type CalendarProps = React.ComponentProps<typeof DayPicker> & {
@@ -55,8 +55,8 @@ function Calendar({
 }: CalendarProps) {
   // "Today" is the WITA calendar day, not the browser's, so the highlight and the
   // footer button agree with the WITA-based H-1 caps the pickers pass in.
-  const witaToday = useWitaTodayDate();
-  const today = props.today ?? witaToday;
+  const configuredToday = useConfiguredToday();
+  const today = props.today ?? configuredToday;
   // Own the visible month (unless the caller controls it) so the footer button
   // can move it; DayPicker's internal month isn't reachable from outside.
   const [internalMonth, setInternalMonth] = React.useState<Date>(() => props.defaultMonth ?? today);

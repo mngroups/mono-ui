@@ -8,9 +8,14 @@ export type UiConfig = {
    * StickyFormFooter pins form actions above the bottom navigation.
    */
   mobileNavV2: boolean;
+  /**
+   * Zone that decides "today" in date pickers: `"local"` (the viewer's browser
+   * zone) or an IANA name such as `"Asia/Makassar"` (the default).
+   */
+  timeZone: "local" | (string & {});
 };
 
-const DEFAULT_UI_CONFIG: UiConfig = { mobileNavV2: false };
+const DEFAULT_UI_CONFIG: UiConfig = { mobileNavV2: false, timeZone: "Asia/Makassar" };
 
 const UiConfigContext = createContext<UiConfig>(DEFAULT_UI_CONFIG);
 
