@@ -9,6 +9,7 @@
 
 ### Added
 
+* `AppShell` `appearance="modern"`: the desktop sidebar gets rounded right corners, a soft shadow with a faint brand wash, a filled-pill active page and a card-style account footer. The default look is unchanged.
 * `UiConfigProvider` takes `timeZone` (`"local"` or an IANA name, default `"Asia/Makassar"`). The Calendar's "today" marker follows it via the new `useConfiguredToday()` hook; `"local"` uses the viewer's browser date.
 * `AppShellNavItem.badge` shows a count on a mobile bottom-nav tab (hidden at 0, capped at "9+").
 * The desktop sidebar footer shows `user.description` (e.g. a role) under the name, not only in the account menu.

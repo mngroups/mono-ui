@@ -188,3 +188,8 @@ export const MobileWithHeaderActions: Story = {
     <Shell initialPath="/dashboard" bottomNav={BOTTOM_NAV} headerActions={<BellAction />} />
   ),
 };
+
+/** `appearance="modern"`: rounded right corners, a soft shadow and a filled pill for the active page. */
+export const Modern: Story = {
+  render: () => <Shell initialPath="/dashboard" appearance="modern" />,
+};

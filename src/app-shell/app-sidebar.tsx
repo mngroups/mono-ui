@@ -29,6 +29,20 @@ const LINK_ACTIVE =
   "bg-primary/10 text-primary before:absolute before:inset-y-1.5 before:left-0 before:w-1 before:rounded-r-full before:bg-primary";
 const LINK_IDLE = "text-sidebar-foreground hover:bg-sidebar-foreground/10";
 
+/** `modern`: a filled pill for the active page and roomier rows. */
+const MODERN_LINK_BASE =
+  "relative flex w-full items-center gap-3 rounded-xl px-3.5 text-left text-sm transition-all";
+const MODERN_LINK_ACTIVE =
+  "bg-primary text-primary-foreground shadow-md shadow-primary/25 [&_svg]:text-primary-foreground";
+const MODERN_LINK_IDLE =
+  "text-sidebar-foreground/80 hover:bg-primary/10 hover:text-primary [&_svg]:text-sidebar-foreground/60 hover:[&_svg]:text-primary";
+
+/** `modern`: rounded right corners, a soft shadow instead of the border, a faint brand wash. */
+const MODERN_SIDEBAR =
+  "md:rounded-r-[28px] group-data-[side=left]:border-r-0 shadow-[6px_0_28px_rgba(15,23,42,0.08)] dark:shadow-[6px_0_28px_rgba(0,0,0,0.45)] [&>[data-slot=sidebar-inner]]:overflow-hidden [&>[data-slot=sidebar-inner]]:rounded-r-[28px] [&>[data-slot=sidebar-inner]]:bg-gradient-to-b [&>[data-slot=sidebar-inner]]:from-primary/[0.07] [&>[data-slot=sidebar-inner]]:via-sidebar [&>[data-slot=sidebar-inner]]:to-sidebar";
+
+export type AppShellAppearance = "default" | "modern";
+
 export type AppSidebarProps = {
   menu: AppShellEntry[];
   pathname: string;
@@ -40,6 +54,8 @@ export type AppSidebarProps = {
   userMenu: AppShellUserMenuItem[];
   onLogout?: () => void;
   appVersion?: string;
+  /** Visual style of the desktop sidebar. Default `default`. */
+  appearance?: AppShellAppearance;
 };
 
 /**
@@ -61,7 +77,9 @@ export function AppSidebar({
   userMenu,
   onLogout,
   appVersion,
+  appearance = "default",
 }: AppSidebarProps) {
+  const modern = appearance === "modern";
   const { state, isMobile, toggleSidebar } = useSidebar();
   if (isMobile) return null;
 
@@ -130,13 +148,19 @@ export function AppSidebar({
         aria-current={current ? "page" : undefined}
         data-testid={link.testId}
         className={cn(
-          LINK_BASE,
-          "py-2.5",
+          modern ? MODERN_LINK_BASE : LINK_BASE,
+          modern ? "py-3" : "py-2.5",
           child ? "font-medium" : "font-semibold",
-          current ? LINK_ACTIVE : LINK_IDLE
+          modern
+            ? current
+              ? MODERN_LINK_ACTIVE
+              : MODERN_LINK_IDLE
+            : current
+              ? LINK_ACTIVE
+              : LINK_IDLE
         )}
       >
-        {Icon && <Icon className="size-4 shrink-0" />}
+        {Icon && <Icon className={cn("shrink-0", modern ? "size-[18px]" : "size-4")} />}
         <span className="min-w-0 truncate">{link.label}</span>
       </Link>
     );
@@ -152,6 +176,7 @@ export function AppSidebar({
       appVersion={appVersion}
       isActive={isActive}
       linkComponent={Link}
+      appearance={appearance}
     />
   );
 
@@ -195,12 +220,20 @@ export function AppSidebar({
   } else {
     body = (
       <>
-        <SidebarHeader className="flex flex-row items-center justify-between gap-2 px-4 pt-3">
+        <SidebarHeader
+          className={cn(
+            "flex flex-row items-center justify-between gap-2",
+            modern ? "px-5 pt-6 pb-2" : "px-4 pt-3"
+          )}
+        >
           <div className="min-w-0">{brand}</div>
           {collapseToggle}
         </SidebarHeader>
         <SidebarContent className="overflow-x-hidden">
-          <nav aria-label="Menu" className="flex flex-col gap-0.5 px-3 pt-3">
+          <nav
+            aria-label="Menu"
+            className={cn("flex flex-col", modern ? "gap-1.5 px-4 pt-5" : "gap-0.5 px-3 pt-3")}
+          >
             {/* A group's routes open the nested layout, so here a group is one row. */}
             {menu.map((entry) =>
               isAppShellGroup(entry)
@@ -217,7 +250,12 @@ export function AppSidebar({
   return (
     <Sidebar
       collapsible="icon"
-      className="overflow-x-hidden rounded-none text-sidebar-foreground shadow-[2px_0_8px_rgba(0,0,0,0.04)] transition-[width] duration-300 ease-in-out dark:shadow-[2px_0_8px_rgba(0,0,0,0.4)]"
+      className={cn(
+        "overflow-x-hidden text-sidebar-foreground transition-[width] duration-300 ease-in-out",
+        modern
+          ? MODERN_SIDEBAR
+          : "rounded-none shadow-[2px_0_8px_rgba(0,0,0,0.04)] dark:shadow-[2px_0_8px_rgba(0,0,0,0.4)]"
+      )}
     >
       {body}
     </Sidebar>

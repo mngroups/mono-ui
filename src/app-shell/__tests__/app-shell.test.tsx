@@ -450,3 +450,27 @@ describe("AppShell headerActions", () => {
     expect(screen.getByRole("button", { name: "Notifikasi" })).toBeInTheDocument();
   });
 });
+
+describe("AppShell appearance", () => {
+  it("keeps the square sidebar by default", () => {
+    const { container } = renderShell({ user: { name: "Budi Santoso" } });
+    const box = container.querySelector('[data-slot="sidebar-container"]') as HTMLElement;
+    expect(box.className).not.toContain("rounded-r-[28px]");
+    expect(screen.getByRole("link", { name: "Dashboard" })).toHaveClass("bg-primary/10");
+  });
+
+  it("rounds the sidebar and fills the active page in the modern appearance", () => {
+    const { container } = renderShell({
+      appearance: "modern",
+      user: { name: "Budi Santoso", description: "Admin" },
+    });
+    const box = container.querySelector('[data-slot="sidebar-container"]') as HTMLElement;
+    expect(box.className).toContain("md:rounded-r-[28px]");
+    expect(screen.getByRole("link", { name: "Dashboard" })).toHaveClass(
+      "bg-primary",
+      "text-primary-foreground"
+    );
+    expect(screen.getByRole("link", { name: "Alert" })).toHaveClass("hover:bg-primary/10");
+    expect(screen.getByTestId("app-shell-user-menu")).toHaveClass("rounded-2xl");
+  });
+});

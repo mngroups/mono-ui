@@ -5,7 +5,7 @@ import { Settings } from "lucide-react";
 import { type CSSProperties, type ReactNode, useState } from "react";
 
 import { SidebarProvider } from "../ui/sidebar.js";
-import { AppSidebar } from "./app-sidebar.js";
+import { type AppShellAppearance, AppSidebar } from "./app-sidebar.js";
 import { DefaultLink } from "./default-link.js";
 import {
   appShellMenuWithout,
@@ -74,6 +74,11 @@ export type AppShellProps = {
    * above the page area (desktop and mobile). Omit it and no bar is rendered.
    */
   headerActions?: ReactNode;
+  /**
+   * Desktop sidebar style: `modern` rounds the right corners, drops the border for a soft
+   * shadow and a faint brand wash, and shows the active page as a filled pill.
+   */
+  appearance?: AppShellAppearance;
   className?: string;
   children: ReactNode;
 };
@@ -103,6 +108,7 @@ export function AppShell({
   open,
   onOpenChange,
   headerActions,
+  appearance = "default",
   className,
   children,
 }: AppShellProps) {
@@ -147,6 +153,7 @@ export function AppShell({
         userMenu={userMenu}
         onLogout={onLogout}
         appVersion={appVersion}
+        appearance={appearance}
       />
       <div className="relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-background">
         {headerActions && (

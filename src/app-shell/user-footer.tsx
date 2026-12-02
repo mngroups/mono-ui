@@ -41,6 +41,7 @@ export function UserFooter({
   appVersion,
   isActive,
   linkComponent: Link,
+  appearance = "default",
 }: {
   user?: AppShellUser | null;
   loading: boolean;
@@ -50,6 +51,8 @@ export function UserFooter({
   appVersion?: string;
   isActive: (href: string) => boolean;
   linkComponent: AppShellLinkComponent;
+  /** `modern` puts the account in a rounded card. */
+  appearance?: "default" | "modern";
 }) {
   if (loading) {
     return (
@@ -72,9 +75,10 @@ export function UserFooter({
   }
 
   if (!user) return null;
+  const modern = appearance === "modern";
 
   return (
-    <SidebarFooter className="border-t px-4 py-2">
+    <SidebarFooter className={modern ? "p-3" : "border-t px-4 py-2"}>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <PlainButton
@@ -82,12 +86,15 @@ export function UserFooter({
             aria-label={`Akun ${user.name}`}
             data-testid="app-shell-user-menu"
             className={cn(
-              "flex w-full items-center gap-3 rounded-md p-1 text-left text-sidebar-foreground transition-colors hover:bg-sidebar-accent",
+              "flex w-full items-center gap-3 text-left text-sidebar-foreground transition-colors",
+              modern
+                ? "rounded-2xl bg-sidebar-foreground/[0.04] p-2.5 ring-1 ring-sidebar-foreground/[0.06] hover:bg-primary/10"
+                : "rounded-md p-1 hover:bg-sidebar-accent",
               collapsed ? "justify-center" : "justify-between"
             )}
           >
             <span className="flex min-w-0 items-center gap-3">
-              <Avatar className="size-6 shrink-0 bg-primary/20">
+              <Avatar className={cn("shrink-0 bg-primary/20", modern ? "size-9" : "size-6")}>
                 {user.avatarUrl && <AvatarImage src={user.avatarUrl} alt="" />}
                 <AvatarFallback className="text-[10px] font-semibold text-sidebar-foreground">
                   {userInitials(user.name)}
