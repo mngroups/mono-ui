@@ -4,6 +4,7 @@
 
 ### Added
 
+* The desktop sidebar footer shows `user.description` (e.g. a role) under the name, not only in the account menu.
 * `AppShell` accepts an optional `headerActions` slot (e.g. a notification bell). It renders in a slim top bar at the top right of the content area, on desktop and mobile. Without it no bar is rendered and the layout is unchanged.
 
 ## [0.2.3](https://github.com/mngroups/mono-ui/compare/v0.2.2...v0.2.3) (2026-11-30)

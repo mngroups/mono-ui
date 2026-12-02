@@ -94,7 +94,17 @@ export function UserFooter({
                 </AvatarFallback>
               </Avatar>
               {!collapsed && (
-                <span className="min-w-0 truncate text-sm font-medium">{user.name}</span>
+                <span className="flex min-w-0 flex-col">
+                  <span className="truncate text-sm font-medium">{user.name}</span>
+                  {user.description && (
+                    <span
+                      data-testid="app-shell-user-description"
+                      className="truncate text-xs text-sidebar-foreground/70"
+                    >
+                      {user.description}
+                    </span>
+                  )}
+                </span>
               )}
             </span>
             {!collapsed && <ChevronsUpDown className="size-4 shrink-0 opacity-70" />}

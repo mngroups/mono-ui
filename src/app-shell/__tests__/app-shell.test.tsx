@@ -367,7 +367,10 @@ describe("AppShell user footer", () => {
       ],
     });
     const trigger = screen.getByRole("button", { name: "Akun Budi Santoso" });
-    expect(trigger).toHaveTextContent("BSBudi Santoso");
+    expect(trigger).toHaveTextContent("BSBudi SantosoPT Contoh · Admin");
+    expect(within(trigger).getByTestId("app-shell-user-description")).toHaveTextContent(
+      "PT Contoh · Admin"
+    );
 
     await user.click(trigger);
     const menu = await screen.findByRole("menu");
