@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.2](https://github-m134/mngroups/mono-ui/compare/v0.3.1...v0.3.2) (2026-12-03)
+
+### Fixed
+
+* built-in empty-state icon and a centred multi-select search icon ([#10](https://github-m134/mngroups/mono-ui/issues/10)) ([845df90](https://github-m134/mngroups/mono-ui/commit/845df90b6c6729b705f4ed4c31b205a50eda39f7))
+
 ## [0.3.1](https://github.com/mngroups/mono-ui/compare/v0.3.0...v0.3.1) (2026-12-03)
 
 ### Fixed
