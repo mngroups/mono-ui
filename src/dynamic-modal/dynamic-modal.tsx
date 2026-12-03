@@ -117,7 +117,10 @@ export function DynamicModal({
           style={{ zIndex: contentZ }}
           className={cn(
             "fixed inset-x-0 bottom-0 rounded-t-3xl bg-card p-6 pb-[calc(var(--safe-bottom)+1.5rem)] shadow-xl",
-            pinnedChrome && "max-md:flex max-md:max-h-[92dvh] max-md:flex-col",
+            pinnedChrome
+              ? "max-md:flex max-md:max-h-[92dvh] max-md:flex-col"
+              : // Without pinned chrome the whole sheet scrolls, so a long form never hides its buttons.
+                "max-md:max-h-[92dvh] max-md:overflow-y-auto",
             mobileFullHeight &&
               "max-md:top-0 max-md:max-h-none max-md:rounded-none max-md:pt-[calc(var(--safe-top)+0.75rem)]",
             "md:inset-0 md:flex md:items-center md:justify-center md:bg-transparent md:p-0"
@@ -135,7 +138,8 @@ export function DynamicModal({
             data-testid={testId}
             className={cn(
               "max-h-[90vh] w-full",
-              mobileFullHeight && "md:flex md:flex-col",
+              // Desktop: header and footer stay put while a long body scrolls inside the dialog.
+              "md:flex md:flex-col",
               pinnedChrome &&
                 "max-md:flex max-md:max-h-none max-md:min-h-0 max-md:flex-1 max-md:flex-col",
               "md:rounded-2xl md:bg-card md:p-6 md:shadow-xl"
@@ -180,6 +184,7 @@ export function DynamicModal({
               <div
                 className={cn(
                   "space-y-4",
+                  "md:-mx-6 md:min-h-0 md:flex-1 md:overflow-y-auto md:px-6",
                   mobileFullHeight && "flex min-h-0 flex-1 flex-col space-y-0",
                   pinnedChrome &&
                     "max-md:-mx-6 max-md:min-h-0 max-md:flex-1 max-md:overflow-y-auto max-md:px-6"

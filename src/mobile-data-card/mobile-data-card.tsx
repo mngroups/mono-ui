@@ -44,7 +44,7 @@ const DetailRow = memo(function DetailRow({ label, value, stacked }: MobileDataR
         isStackedValue ? "space-y-1" : "flex items-start justify-between gap-3"
       )}
     >
-      <span className={cn("text-foreground/50", isStackedValue ? "block" : "shrink-0")}>
+      <span className={cn("text-muted-foreground", isStackedValue ? "block" : "shrink-0")}>
         {label}
       </span>
       <div
@@ -83,7 +83,7 @@ function ActionRow({ actions }: { actions: MobileDataAction[] }) {
             title={a.title}
             data-testid={a.testId}
             className={cn(
-              "flex h-10 items-center justify-center gap-1.5 rounded-lg border py-2 text-xs transition-colors disabled:cursor-not-allowed disabled:text-foreground/20 disabled:hover:border-foreground/20 disabled:hover:text-foreground/20",
+              "flex h-10 items-center justify-center gap-1.5 rounded-xl border py-2 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:text-foreground/20 disabled:hover:border-foreground/20 disabled:hover:text-foreground/20",
               actions.length > 2 ? "min-w-0" : "flex-1",
               isLastAlone && "col-span-2",
               a.variant === "danger"
@@ -160,10 +160,7 @@ export const MobileDataCard = memo(function MobileDataCard({
     return (
       <div
         data-testid={testId}
-        className={cn(
-          "space-y-3 rounded-2xl border border-foreground/10 bg-foreground/5 p-4",
-          className
-        )}
+        className={cn("space-y-3 rounded-2xl border border-border bg-card p-4", className)}
       >
         {header}
         {body}
@@ -176,11 +173,11 @@ export const MobileDataCard = memo(function MobileDataCard({
       data-testid={testId}
       defaultOpen={defaultOpen}
       className={cn(
-        "group/card rounded-xl border border-foreground/10 bg-foreground/[0.025]",
+        "group/card overflow-hidden rounded-2xl border border-border bg-card",
         className
       )}
     >
-      <CollapsibleTrigger className="flex w-full items-start justify-between gap-3 p-4 text-left transition-colors hover:bg-foreground/2">
+      <CollapsibleTrigger className="flex w-full items-start justify-between gap-3 p-4 text-left transition-colors hover:bg-muted/50">
         <div className="min-w-0 flex-1">{header}</div>
         <ChevronDown
           size={16}
@@ -188,7 +185,7 @@ export const MobileDataCard = memo(function MobileDataCard({
         />
       </CollapsibleTrigger>
 
-      <CollapsibleContent className="space-y-3 border-t border-foreground/10 px-4 py-3 text-sm">
+      <CollapsibleContent className="space-y-3 border-t border-border px-4 py-3 text-sm">
         {body}
       </CollapsibleContent>
     </Collapsible>

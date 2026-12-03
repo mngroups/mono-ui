@@ -22,6 +22,6 @@ describe("StatusLabel", () => {
       </StatusLabel>
     );
 
-    expect(screen.getByTestId("badge").className).toContain("text-red-700");
+    expect(screen.getByTestId("badge").className).toContain("text-red-800");
   });
 });

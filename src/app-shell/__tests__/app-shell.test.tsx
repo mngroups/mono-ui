@@ -367,7 +367,10 @@ describe("AppShell user footer", () => {
       ],
     });
     const trigger = screen.getByRole("button", { name: "Akun Budi Santoso" });
-    expect(trigger).toHaveTextContent("BSBudi Santoso");
+    expect(trigger).toHaveTextContent("BSBudi SantosoPT Contoh · Admin");
+    expect(within(trigger).getByTestId("app-shell-user-description")).toHaveTextContent(
+      "PT Contoh · Admin"
+    );
 
     await user.click(trigger);
     const menu = await screen.findByRole("menu");
@@ -416,5 +419,64 @@ describe("userInitials", () => {
   it("takes up to two initials", () => {
     expect(userInitials("budi  santoso wibowo")).toBe("BS");
     expect(userInitials("Siti")).toBe("S");
+  });
+});
+
+describe("AppShell headerActions", () => {
+  it("renders no top bar by default", () => {
+    const { container } = renderShell();
+    expect(container.querySelector('[data-slot="app-shell-header"]')).toBeNull();
+    expect(screen.getByText("Isi halaman").closest("main")).toHaveClass("pt-safe");
+  });
+
+  it("renders the actions in a top bar above the page on desktop", () => {
+    const { container } = renderShell({ headerActions: <button type="button">Notifikasi</button> });
+    const header = container.querySelector('[data-slot="app-shell-header"]') as HTMLElement;
+    expect(within(header).getByRole("button", { name: "Notifikasi" })).toBeInTheDocument();
+    expect(header).toHaveClass("pt-safe");
+    expect(header.className).not.toMatch(/(^|\s)(md:)?h-\d+/);
+    expect(header.firstElementChild).toHaveClass("h-12", "justify-end");
+    const main = screen.getByText("Isi halaman").closest("main") as HTMLElement;
+    expect(main).not.toHaveClass("pt-safe");
+    expect(header.compareDocumentPosition(main) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("renders the actions on mobile too", () => {
+    mobile.value = true;
+    renderShell({
+      bottomNav: BOTTOM_NAV,
+      headerActions: <button type="button">Notifikasi</button>,
+    });
+    expect(screen.getByRole("button", { name: "Notifikasi" })).toBeInTheDocument();
+  });
+});
+
+describe("AppShell appearance", () => {
+  it('keeps the square sidebar with appearance="default"', () => {
+    const { container } = renderShell({ appearance: "default", user: { name: "Budi Santoso" } });
+    const box = container.querySelector('[data-slot="sidebar-container"]') as HTMLElement;
+    expect(box.className).not.toContain("rounded-r-[28px]");
+    expect(screen.getByRole("link", { name: "Dashboard" })).toHaveClass("bg-primary/10");
+  });
+
+  it("rounds the sidebar and fills the active page by default (modern)", () => {
+    const { container } = renderShell({
+      user: { name: "Budi Santoso", description: "Admin" },
+    });
+    const box = container.querySelector('[data-slot="sidebar-container"]') as HTMLElement;
+    expect(box.className).toContain("md:rounded-r-[28px]");
+    expect(screen.getByRole("link", { name: "Dashboard" })).toHaveClass(
+      "bg-primary",
+      "text-primary-foreground"
+    );
+    expect(screen.getByRole("link", { name: "Alert" })).toHaveClass("hover:bg-primary/10");
+    expect(screen.getByTestId("app-shell-user-menu")).toHaveClass("rounded-2xl");
+  });
+
+  it("shows only the round avatar in the icon rail of a group's route", () => {
+    renderShell({ pathname: "/unit/mapping/12", user: { name: "Budi Santoso" } });
+    const account = screen.getByTestId("app-shell-user-menu");
+    expect(account).toHaveClass("rounded-full", "p-0.5");
+    expect(account).not.toHaveClass("rounded-2xl", "p-2.5");
   });
 });

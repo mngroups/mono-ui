@@ -43,7 +43,7 @@ export function TabBar<T extends string>({
   useScrollActiveTab(rootRef, active);
 
   return (
-    <div ref={rootRef} className={cn("border-b border-foreground/10", className)}>
+    <div ref={rootRef} className={cn("border-b border-border", className)}>
       <TabsPrimitive.Root
         value={active}
         onValueChange={(key) => onChange(key as T)}
@@ -64,10 +64,10 @@ export function TabBar<T extends string>({
               key={item.key}
               value={item.key}
               className={cn(
-                "shrink-0 cursor-pointer border-b-2 px-5 py-2 text-sm font-semibold whitespace-nowrap transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                "shrink-0 cursor-pointer border-b-2 px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
                 active === item.key
-                  ? "border-primary text-primary"
-                  : "border-transparent text-foreground/60 hover:text-foreground"
+                  ? "border-primary text-foreground"
+                  : "border-transparent text-muted-foreground hover:text-foreground"
               )}
             >
               {item.label}

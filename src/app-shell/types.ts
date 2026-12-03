@@ -35,6 +35,8 @@ export type AppShellNavItem = {
   href: string;
   label: string;
   icon: AppShellIcon;
+  /** Count on the tab icon, e.g. unread notifications; hidden at 0, capped at "9+". */
+  badge?: number;
   testId?: string;
 };
 

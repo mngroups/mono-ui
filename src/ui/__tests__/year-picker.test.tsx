@@ -2,6 +2,7 @@ import { witaNow } from "@mono/utils";
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { UiConfigProvider } from "../../config/ui-config.js";
 import { YearPicker } from "../year-picker.js";
 
 const mobile = vi.hoisted(() => ({ value: false }));
@@ -70,5 +71,29 @@ describe("YearPicker", () => {
     // vaul's drag handler needs pointer capture jsdom lacks; a plain click is enough.
     fireEvent.click(screen.getByRole("button", { name: String(current), pressed: true }));
     expect(onSelectYear).toHaveBeenCalledWith(current);
+  });
+
+  it("defaults maxYear to the year in the configured time zone", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    // New Year's Eve 20:00 UTC: already 2026 in WITA (UTC+8), still 2025 in UTC.
+    vi.setSystemTime(new Date("2025-12-31T20:00:00Z"));
+    try {
+      const open = async (timeZone?: string) => {
+        const user = userEvent.setup();
+        const view = render(
+          <UiConfigProvider timeZone={timeZone}>
+            <YearPicker year={2025} onSelectYear={vi.fn()} />
+          </UiConfigProvider>
+        );
+        await user.click(screen.getByRole("button", { name: /2025/ }));
+        const next = screen.getByRole("button", { name: "2026" });
+        view.unmount();
+        return next;
+      };
+      expect(await open()).toBeEnabled();
+      expect(await open("UTC")).toBeDisabled();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

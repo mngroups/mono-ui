@@ -33,7 +33,7 @@ export function DataNotAvailable({
   return (
     <div
       className={cn(
-        "flex min-h-[420px] w-full flex-col items-center justify-center gap-4 rounded-xl border border-foreground/10 bg-foreground/[0.02] px-6 py-16 text-center",
+        "flex min-h-[420px] w-full flex-col items-center justify-center gap-4 rounded-2xl border border-border bg-card px-6 py-16 text-center",
         className
       )}
     >

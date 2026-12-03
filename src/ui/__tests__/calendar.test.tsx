@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { UiConfigProvider } from "../../config/ui-config.js";
 import { Calendar } from "../calendar.js";
 
 const TODAY = new Date(2026, 4, 15);
@@ -78,8 +79,23 @@ describe("Calendar", () => {
     expect(screen.queryByRole("button", { name: "Hari ini" })).not.toBeInTheDocument();
   });
 
-  it("falls back to the WITA day when no today is given", () => {
+  it("falls back to the configured zone's day when no today is given", () => {
     render(<Calendar />);
     expect(screen.getByRole("button", { name: "Hari ini" })).toBeInTheDocument();
+  });
+
+  it("marks today in the zone set on UiConfigProvider", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-05-15T23:30:00Z"));
+    render(
+      <UiConfigProvider timeZone="UTC">
+        <Calendar defaultMonth={new Date(2026, 4, 1)} />
+      </UiConfigProvider>
+    );
+    expect(screen.getByRole("gridcell", { name: /May 15th, 2026/ })).toHaveAttribute(
+      "data-today",
+      "true"
+    );
+    vi.useRealTimers();
   });
 });

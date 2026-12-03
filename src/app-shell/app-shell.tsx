@@ -5,7 +5,7 @@ import { Settings } from "lucide-react";
 import { type CSSProperties, type ReactNode, useState } from "react";
 
 import { SidebarProvider } from "../ui/sidebar.js";
-import { AppSidebar } from "./app-sidebar.js";
+import { type AppShellAppearance, AppSidebar } from "./app-sidebar.js";
 import { DefaultLink } from "./default-link.js";
 import {
   appShellMenuWithout,
@@ -69,6 +69,17 @@ export type AppShellProps = {
   /** Desktop open state (controlled). */
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /**
+   * Actions at the top right, e.g. a notification bell. Renders in a slim top bar
+   * above the page area (desktop and mobile). Omit it and no bar is rendered.
+   */
+  headerActions?: ReactNode;
+  /**
+   * Desktop sidebar style. `modern` (the default) rounds the right corners, drops the border
+   * for a soft shadow and a faint brand wash, and shows the active page as a filled pill;
+   * `default` keeps the square sidebar with an accent bar on the active page.
+   */
+  appearance?: AppShellAppearance;
   className?: string;
   children: ReactNode;
 };
@@ -97,6 +108,8 @@ export function AppShell({
   defaultOpen,
   open,
   onOpenChange,
+  headerActions,
+  appearance = "modern",
   className,
   children,
 }: AppShellProps) {
@@ -141,11 +154,23 @@ export function AppShell({
         userMenu={userMenu}
         onLogout={onLogout}
         appVersion={appVersion}
+        appearance={appearance}
       />
       <div className="relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-background">
+        {headerActions && (
+          <header
+            data-slot="app-shell-header"
+            className="shrink-0 border-b border-border bg-card pt-safe"
+          >
+            <div className="flex h-12 items-center justify-end gap-2 px-4 md:h-14 md:px-6">
+              {headerActions}
+            </div>
+          </header>
+        )}
         <main
           className={cn(
-            "scrollbar-modern relative min-h-0 w-full flex-1 overflow-y-auto pt-safe pb-safe",
+            "scrollbar-modern relative min-h-0 w-full flex-1 overflow-y-auto pb-safe",
+            !headerActions && "pt-safe",
             showBottomNav && "max-md:pb-(--mobile-bottom-nav-height)"
           )}
         >

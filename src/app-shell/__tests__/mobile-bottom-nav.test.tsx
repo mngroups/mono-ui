@@ -75,6 +75,18 @@ describe("MobileBottomNav", () => {
     expect(lens(container)).toHaveAttribute("data-moving", "false");
   });
 
+  it("shows a badge on a tab, capped at 9+, and names the count", () => {
+    const { container, rerender } = render(
+      <MobileBottomNav items={[{ ...ITEMS[0], badge: 3 }, ITEMS[1]]} pathname="/map" />
+    );
+    expect(screen.getByRole("link", { name: "Dashboard, 3 baru" })).toBeInTheDocument();
+    expect(container.querySelectorAll('[data-slot="bottom-nav-badge"]')).toHaveLength(1);
+    rerender(<MobileBottomNav items={[{ ...ITEMS[0], badge: 12 }]} pathname="/map" />);
+    expect(container.querySelector('[data-slot="bottom-nav-badge"]')).toHaveTextContent("9+");
+    rerender(<MobileBottomNav items={[{ ...ITEMS[0], badge: 0 }]} pathname="/map" />);
+    expect(container.querySelector('[data-slot="bottom-nav-badge"]')).toBeNull();
+  });
+
   it("adds a button tab after the links that can take the lens", async () => {
     const onSelect = vi.fn();
     const onNavigate = vi.fn();

@@ -5,6 +5,7 @@ import userEvent from "@testing-library/user-event";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { UiConfigProvider } from "../../config/ui-config.js";
 import { DatePickerBase, FormDatePicker } from "../date-picker.js";
 
 const mobile = vi.hoisted(() => ({ value: false }));
@@ -105,6 +106,31 @@ describe("DatePickerBase", () => {
     await user.click(await screen.findByRole("button", { name: /previous month/i }));
     const days = within(screen.getByRole("grid")).getAllByRole("gridcell");
     expect(days.some((cell) => cell.hasAttribute("data-disabled"))).toBe(true);
+  });
+
+  it("disablePast follows the configured time zone", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    // 23:30 UTC on the 15th: already the 16th in WITA (UTC+8), still the 15th in UTC.
+    vi.setSystemTime(new Date("2026-05-15T23:30:00Z"));
+    try {
+      const day15Disabled = async (timeZone?: string) => {
+        const user = userEvent.setup();
+        const view = render(
+          <UiConfigProvider timeZone={timeZone}>
+            <DatePickerBase onChange={vi.fn()} disablePast testId="t" />
+          </UiConfigProvider>
+        );
+        await user.click(screen.getByTestId("t"));
+        const grid = await screen.findByRole("grid");
+        const disabled = dayButton(grid, 15).hasAttribute("disabled");
+        view.unmount();
+        return disabled;
+      };
+      expect(await day15Disabled()).toBe(true);
+      expect(await day15Disabled("UTC")).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("opens a bottom sheet on mobile", async () => {

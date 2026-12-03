@@ -41,11 +41,11 @@ const meta = {
       importPath: 'import { UiConfigProvider, useUiConfig } from "@mono/ui";',
       description: {
         component:
-          "Wrap the app once, near the root, and wire `mobileNavV2` to your feature flag. When on, `DynamicModal` pins its header and footer on phones and `StickyFormFooter` pins form actions above the bottom navigation; when off, both render exactly as before. Each of those components also takes its own `mobileNavV2` prop, which wins over the provider. Read the values in your own components with `useUiConfig()`. Without a provider every switch is `false`.",
+          'Wrap the app once, near the root, and wire `mobileNavV2` to your feature flag. When on, `DynamicModal` pins its header and footer on phones and `StickyFormFooter` pins form actions above the bottom navigation; when off, both render exactly as before. Each of those components also takes its own `mobileNavV2` prop, which wins over the provider. Read the values in your own components with `useUiConfig()`. Without a provider every switch is `false`. `timeZone` (`"local"` or an IANA name, default `"Asia/Makassar"`) sets the zone the Calendar uses for its "today" marker.',
       },
     },
   },
-  args: { mobileNavV2: false, children: null },
+  args: { mobileNavV2: false, timeZone: "Asia/Makassar", children: null },
   argTypes: { children: { control: false } },
   render: (args) => (
     <UiConfigProvider {...args}>

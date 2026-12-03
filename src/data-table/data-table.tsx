@@ -118,7 +118,7 @@ function DataTable<T extends object>({
                 props.customStyling?.customTableContainerStyles
               ),
               customHeaderColumnStyles: cn(
-                "border-r border-b border-foreground/10 bg-background text-foreground last:border-r-0",
+                "border-b border-border bg-muted text-muted-foreground",
                 props.customStyling?.customHeaderColumnStyles
               ),
             }}

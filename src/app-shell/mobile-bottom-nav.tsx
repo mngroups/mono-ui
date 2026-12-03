@@ -21,18 +21,32 @@ export type MobileBottomNavAction = {
 const TAB_CLASS =
   "relative z-10 flex flex-1 flex-col items-center justify-center gap-0.5 transition-colors";
 
+const MAX_BADGE = 9;
+
 function TabContent({
   icon: Icon,
   label,
   active,
+  badge = 0,
 }: {
   icon: AppShellIcon;
   label: string;
   active: boolean;
+  badge?: number;
 }) {
   return (
     <>
-      <Icon className="size-[22px]" strokeWidth={active ? 2.3 : 1.8} />
+      <span className="relative">
+        <Icon className="size-[22px]" strokeWidth={active ? 2.3 : 1.8} />
+        {badge > 0 && (
+          <span
+            data-slot="bottom-nav-badge"
+            className="absolute -top-1.5 -right-2.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] leading-none font-semibold text-white"
+          >
+            {badge > MAX_BADGE ? `${MAX_BADGE}+` : badge}
+          </span>
+        )}
+      </span>
       <span
         className={cn(
           "max-w-full truncate text-[10px] leading-none",
@@ -127,13 +141,13 @@ export function MobileBottomNav({
             <Link
               key={item.href}
               href={item.href}
-              aria-label={item.label}
+              aria-label={item.badge ? `${item.label}, ${item.badge} baru` : item.label}
               aria-current={active ? "page" : undefined}
               data-testid={item.testId}
               onClick={onNavigate}
               className={cn(TAB_CLASS, tabTone(active))}
             >
-              <TabContent icon={item.icon} label={item.label} active={active} />
+              <TabContent icon={item.icon} label={item.label} active={active} badge={item.badge} />
             </Link>
           );
         })}

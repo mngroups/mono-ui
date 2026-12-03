@@ -99,7 +99,10 @@ export function StickyFormFooter({
         surface === "sheet" &&
           "max-md:sticky max-md:bottom-0 max-md:-mx-6 max-md:-mb-2 max-md:bg-card max-md:px-6 max-md:pb-3",
         surface === "modal" &&
-          "max-md:sticky max-md:bottom-0 max-md:-mx-6 max-md:bg-card max-md:px-6"
+          "max-md:sticky max-md:bottom-0 max-md:-mx-6 max-md:bg-card max-md:px-6",
+        // Desktop dialogs scroll their body too: keep the actions pinned at its bottom.
+        surface === "modal" &&
+          "md:sticky md:bottom-0 md:z-10 md:-mx-6 md:border-t md:border-foreground/10 md:bg-card md:px-6 md:pt-3 md:pb-1"
       )}
     >
       {children}
