@@ -24,7 +24,7 @@ function CardSkeleton({ count }: { count: number }) {
   return (
     <div className="space-y-3">
       {Array.from({ length: count }, (_, i) => (
-        <Skeleton key={i} className="h-20 rounded-xl" />
+        <Skeleton key={i} className="h-20 rounded-2xl" />
       ))}
     </div>
   );

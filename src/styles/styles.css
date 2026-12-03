@@ -4,8 +4,9 @@
    @custom-variant), then theme-default.css (or your own brand tokens).
    ========================================================= */
 :root {
-  /* shadcn semantic - light mode */
-  --background: #ffffff;
+  /* shadcn semantic - light mode. The page sits on slate-50 so white cards,
+     popovers and the sidebar lift off it (the Project Tracker look). */
+  --background: #f8fafc;
   --foreground: #0f172a;
 
   /* Skeleton shimmer colours (components/ui/skeleton.tsx). Mixed from the
@@ -29,17 +30,17 @@
   --secondary-foreground: #1e293b;
 
   --muted: #f1f5f9;
-  --muted-foreground: #334155;
+  --muted-foreground: #475569;
 
-  --destructive: red;
+  --destructive: #dc2626;
   --destructive-foreground: white;
 
   --accent: var(--brand-soft);
   --accent-foreground: var(--brand-dark);
 
   --ring: var(--brand);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
+  --border: #e2e8f0;
+  --input: #e2e8f0;
 
   --sidebar: #ffffff;
   --sidebar-foreground: #0f172a;

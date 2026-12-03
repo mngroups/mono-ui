@@ -75,8 +75,9 @@ export type AppShellProps = {
    */
   headerActions?: ReactNode;
   /**
-   * Desktop sidebar style: `modern` rounds the right corners, drops the border for a soft
-   * shadow and a faint brand wash, and shows the active page as a filled pill.
+   * Desktop sidebar style. `modern` (the default) rounds the right corners, drops the border
+   * for a soft shadow and a faint brand wash, and shows the active page as a filled pill;
+   * `default` keeps the square sidebar with an accent bar on the active page.
    */
   appearance?: AppShellAppearance;
   className?: string;
@@ -108,7 +109,7 @@ export function AppShell({
   open,
   onOpenChange,
   headerActions,
-  appearance = "default",
+  appearance = "modern",
   className,
   children,
 }: AppShellProps) {
@@ -159,7 +160,7 @@ export function AppShell({
         {headerActions && (
           <header
             data-slot="app-shell-header"
-            className="shrink-0 border-b border-border bg-background pt-safe"
+            className="shrink-0 border-b border-border bg-card pt-safe"
           >
             <div className="flex h-12 items-center justify-end gap-2 px-4 md:h-14 md:px-6">
               {headerActions}

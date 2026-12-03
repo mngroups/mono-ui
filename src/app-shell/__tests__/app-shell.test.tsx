@@ -452,16 +452,15 @@ describe("AppShell headerActions", () => {
 });
 
 describe("AppShell appearance", () => {
-  it("keeps the square sidebar by default", () => {
-    const { container } = renderShell({ user: { name: "Budi Santoso" } });
+  it('keeps the square sidebar with appearance="default"', () => {
+    const { container } = renderShell({ appearance: "default", user: { name: "Budi Santoso" } });
     const box = container.querySelector('[data-slot="sidebar-container"]') as HTMLElement;
     expect(box.className).not.toContain("rounded-r-[28px]");
     expect(screen.getByRole("link", { name: "Dashboard" })).toHaveClass("bg-primary/10");
   });
 
-  it("rounds the sidebar and fills the active page in the modern appearance", () => {
+  it("rounds the sidebar and fills the active page by default (modern)", () => {
     const { container } = renderShell({
-      appearance: "modern",
       user: { name: "Budi Santoso", description: "Admin" },
     });
     const box = container.querySelector('[data-slot="sidebar-container"]') as HTMLElement;
@@ -472,5 +471,12 @@ describe("AppShell appearance", () => {
     );
     expect(screen.getByRole("link", { name: "Alert" })).toHaveClass("hover:bg-primary/10");
     expect(screen.getByTestId("app-shell-user-menu")).toHaveClass("rounded-2xl");
+  });
+
+  it("shows only the round avatar in the icon rail of a group's route", () => {
+    renderShell({ pathname: "/unit/mapping/12", user: { name: "Budi Santoso" } });
+    const account = screen.getByTestId("app-shell-user-menu");
+    expect(account).toHaveClass("rounded-full", "p-0.5");
+    expect(account).not.toHaveClass("rounded-2xl", "p-2.5");
   });
 });

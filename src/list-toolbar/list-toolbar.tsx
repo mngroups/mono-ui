@@ -164,7 +164,7 @@ export function ListPagination({
           aria-label="Halaman sebelumnya"
           onClick={() => onChange(Math.max(1, page - 1))}
           disabled={page <= 1}
-          className="flex h-10 min-w-0 items-center justify-center gap-1.5 rounded-lg border border-foreground/10 px-2 text-xs whitespace-nowrap disabled:opacity-50 min-[420px]:px-3 min-[420px]:text-sm"
+          className="flex h-10 min-w-0 items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-2 text-xs whitespace-nowrap disabled:opacity-50 min-[420px]:px-3 min-[420px]:text-sm"
         >
           <ChevronLeft size={16} className="shrink-0" />
           <span className="hidden min-[420px]:inline">Sebelumnya</span>
@@ -180,7 +180,7 @@ export function ListPagination({
           aria-label="Halaman berikutnya"
           onClick={() => onChange(Math.min(totalPages, page + 1))}
           disabled={page >= totalPages}
-          className="flex h-10 min-w-0 items-center justify-center gap-1.5 rounded-lg border border-foreground/10 px-2 text-xs whitespace-nowrap disabled:opacity-50 min-[420px]:px-3 min-[420px]:text-sm"
+          className="flex h-10 min-w-0 items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-2 text-xs whitespace-nowrap disabled:opacity-50 min-[420px]:px-3 min-[420px]:text-sm"
         >
           <span className="hidden min-[420px]:inline">Berikutnya</span>
           <ChevronRight size={16} className="shrink-0" />
@@ -373,7 +373,7 @@ export function ListToolbar<T>({
             aria-label="Buka filter"
             data-testid={`${testIdPrefix}-filter-trigger`}
             className={cn(
-              "relative flex h-10 items-center justify-center rounded-lg border border-foreground/15 text-foreground/70 transition-colors lg:hidden",
+              "relative flex h-10 items-center justify-center rounded-xl border border-border bg-card text-foreground/70 transition-colors lg:hidden",
               trigger === "block" ? "w-full gap-2 px-3 text-sm" : "w-10 shrink-0",
               activeFilterCount > 0 && "border-primary/40 bg-primary/5 text-primary"
             )}

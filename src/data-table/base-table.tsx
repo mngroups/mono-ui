@@ -148,7 +148,7 @@ export function BaseTable<T>({
       data-slot="data-table"
       data-testid={dataTestId}
       className={cn(
-        "w-full overflow-hidden rounded-xl border border-foreground/10",
+        "w-full overflow-hidden rounded-2xl border border-border bg-card",
         customStyling.customContainerStyles,
         className
       )}
@@ -252,7 +252,7 @@ export function BaseTable<T>({
                       key={column.id}
                       style={{ ...sizeStyle(column), ...frozen }}
                       className={cn(
-                        "border-b border-foreground/[0.08] bg-background px-4 py-3",
+                        "border-b border-border bg-card px-4 py-3.5",
                         H_ALIGN[column.horizontalAlign ?? defaultHorizontalAlign],
                         V_ALIGN[defaultRowVerticalAlign],
                         frozen && frozenShadow(colIndex),

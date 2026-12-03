@@ -88,7 +88,10 @@ export function UserFooter({
             className={cn(
               "flex w-full items-center gap-3 text-left text-sidebar-foreground transition-colors",
               modern
-                ? "rounded-2xl bg-sidebar-foreground/[0.04] p-2.5 ring-1 ring-sidebar-foreground/[0.06] hover:bg-primary/10"
+                ? collapsed
+                  ? // The icon rail leaves ~40px: drop the card and show the avatar alone.
+                    "rounded-full p-0.5 hover:bg-primary/10"
+                  : "rounded-2xl bg-sidebar-foreground/[0.04] p-2.5 ring-1 ring-sidebar-foreground/[0.06] hover:bg-primary/10"
                 : "rounded-md p-1 hover:bg-sidebar-accent",
               collapsed ? "justify-center" : "justify-between"
             )}

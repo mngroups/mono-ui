@@ -54,7 +54,7 @@ export type AppSidebarProps = {
   userMenu: AppShellUserMenuItem[];
   onLogout?: () => void;
   appVersion?: string;
-  /** Visual style of the desktop sidebar. Default `default`. */
+  /** Visual style of the desktop sidebar. Default `modern`. */
   appearance?: AppShellAppearance;
 };
 
@@ -77,7 +77,7 @@ export function AppSidebar({
   userMenu,
   onLogout,
   appVersion,
-  appearance = "default",
+  appearance = "modern",
 }: AppSidebarProps) {
   const modern = appearance === "modern";
   const { state, isMobile, toggleSidebar } = useSidebar();

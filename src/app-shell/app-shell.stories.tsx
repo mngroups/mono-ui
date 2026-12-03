@@ -189,7 +189,7 @@ export const MobileWithHeaderActions: Story = {
   ),
 };
 
-/** `appearance="modern"`: rounded right corners, a soft shadow and a filled pill for the active page. */
-export const Modern: Story = {
-  render: () => <Shell initialPath="/dashboard" appearance="modern" />,
+/** `appearance="default"`: the square sidebar with an accent bar on the active page (the default is `modern`). */
+export const Classic: Story = {
+  render: () => <Shell initialPath="/dashboard" appearance="default" />,
 };

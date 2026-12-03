@@ -141,8 +141,10 @@ export function PageHeader({
       <div className="flex min-w-0 items-center gap-2 md:gap-3">
         {back ? <BackButton back={back} linkComponent={linkComponent} /> : leading}
         <div className="min-w-0">
-          <h1 className="truncate text-lg font-bold text-foreground md:text-xl">{title}</h1>
-          {subtitle && <div className="truncate text-xs text-foreground/50">{subtitle}</div>}
+          <h1 className="truncate text-xl font-bold tracking-tight text-foreground md:text-2xl">
+            {title}
+          </h1>
+          {subtitle && <div className="truncate text-sm text-muted-foreground">{subtitle}</div>}
         </div>
       </div>
 
