@@ -121,15 +121,30 @@ describe("DataTable styling", () => {
 });
 
 describe("EmptyDataComponent", () => {
+  const illustration = (container: HTMLElement) =>
+    container.querySelector('[data-slot="empty-illustration"]') as HTMLElement;
+
+  it("shows the built-in icon instead of an app image", () => {
+    const { container } = render(<EmptyDataComponent />);
+    expect(container.querySelector("img")).toBeNull();
+    expect(illustration(container).querySelector("svg")).not.toBeNull();
+  });
+
   it("navigates to backUrl when the illustration is clicked", () => {
     const { container } = render(<EmptyDataComponent backUrl="#kembali" />);
-    fireEvent.click(container.querySelector("img") as HTMLImageElement);
+    fireEvent.click(illustration(container));
     expect(window.location.hash).toBe("#kembali");
   });
 
   it("leaves the illustration inert without a backUrl", () => {
     const { container } = render(<EmptyDataComponent backUrl="" />);
-    expect(container.querySelector("img")).not.toHaveClass("cursor-pointer");
+    expect(illustration(container)).not.toHaveClass("cursor-pointer");
+  });
+
+  it("uses the app's image when given", () => {
+    const { container } = render(<EmptyDataComponent image="/empty.png" />);
+    expect(container.querySelector("img")).toHaveAttribute("src", "/empty.png");
+    expect(illustration(container)).toBeNull();
   });
 });
 
