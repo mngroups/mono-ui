@@ -155,14 +155,16 @@ function DateRangePicker({
         <PlainButton
           type="button"
           data-testid={testId}
+          // The same 48px box as FloatingInput/FloatingSelect, so it lines up in a filter row.
           className={cn(
-            "flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm whitespace-nowrap transition-colors",
-            "flex w-full shrink-0 items-center justify-between gap-2 rounded-lg border border-foreground/15 px-3 py-1.5 text-sm text-foreground/70 hover:bg-foreground/[0.03] md:w-auto",
+            "flex h-12 w-full shrink-0 items-center gap-2.5 rounded-xl border px-4 text-left text-sm whitespace-nowrap transition-colors hover:bg-foreground/[0.03] focus:outline-none",
+            open ? "border-primary" : "border-border",
+            hasRange ? "text-foreground" : "text-muted-foreground",
             className
           )}
         >
-          <CalendarIcon size={14} className="shrink-0" />
-          <span>{label}</span>
+          <CalendarIcon size={16} className="shrink-0 text-muted-foreground" />
+          <span className="min-w-0 flex-1 truncate">{label}</span>
           {hasRange && clearable && (
             <span
               role="button"

@@ -28,6 +28,20 @@ afterEach(() => {
 });
 
 describe("DateRangePicker label", () => {
+  it("is a 48px field like FloatingInput, muted until a range is picked", () => {
+    const { rerender } = render(<DateRangePicker onChange={vi.fn()} testId="range" />);
+    const trigger = screen.getByTestId("range");
+    expect(trigger).toHaveClass(
+      "h-12",
+      "w-full",
+      "rounded-xl",
+      "border-border",
+      "text-muted-foreground"
+    );
+    rerender(<DateRangePicker value={{ from: day(3) }} onChange={vi.fn()} testId="range" />);
+    expect(screen.getByTestId("range")).toHaveClass("text-foreground");
+  });
+
   it("shows the placeholder, a single day or a full range", () => {
     const { rerender } = render(<DateRangePicker onChange={vi.fn()} testId="range" />);
     expect(screen.getByTestId("range")).toHaveTextContent("Pilih rentang tanggal");

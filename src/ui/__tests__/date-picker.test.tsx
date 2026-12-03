@@ -80,6 +80,11 @@ describe("DatePickerBase", () => {
     expect(screen.queryByRole("grid")).not.toBeInTheDocument();
   });
 
+  it("is a 48px field with the FloatingInput border", () => {
+    render(<DatePickerBase onChange={vi.fn()} testId="t" />);
+    expect(screen.getByTestId("t")).toHaveClass("h-12", "rounded-xl", "border-border");
+  });
+
   it("opens on the selected date's month, not today's", async () => {
     const user = userEvent.setup();
     render(<DatePickerBase value="2024-03-10" onChange={vi.fn()} testId="t" />);
