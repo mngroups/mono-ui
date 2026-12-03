@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 (2026-12-03)
+
+### Added
+
+* Project Tracker look as the default theme ([#7](https://github.com/mngroups/mono-ui/issues/7)) ([00850a0](https://github.com/mngroups/mono-ui/commit/00850a09157cde24dc5d9ad023e580c76cce5d48))
+
 ## Unreleased
 
 ### Fixed
