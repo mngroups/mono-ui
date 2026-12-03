@@ -131,7 +131,10 @@ describe("DynamicModal", () => {
     expect(screen.getByText("Isi panjang").parentElement).toHaveClass(
       "md:min-h-0",
       "md:flex-1",
-      "md:overflow-y-auto"
+      "md:overflow-y-auto",
+      // Room for the first field's floating label, which sits half above its border.
+      "md:py-2",
+      "md:-my-2"
     );
   });
 

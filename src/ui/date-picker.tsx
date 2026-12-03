@@ -63,9 +63,10 @@ function DatePickerBase({
       onClick={isMobile ? () => setOpen(true) : undefined}
       data-testid={testId}
       className={cn(
-        "flex w-full items-center justify-between gap-2 rounded-xl border px-4 py-3 text-left text-sm transition-colors",
+        // The same 48px box and border as FloatingInput/FloatingSelect.
+        "flex h-12 w-full items-center justify-between gap-2 rounded-xl border px-4 text-left text-sm transition-colors",
         "text-foreground focus:outline-none",
-        invalid ? "border-destructive" : open ? "border-primary" : "border-foreground/20",
+        invalid ? "border-destructive" : open ? "border-primary" : "border-border",
         "disabled:cursor-not-allowed disabled:opacity-50"
       )}
     >
