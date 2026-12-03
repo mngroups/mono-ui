@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.1](https://github-m134/mngroups/mono-ui/compare/v0.3.0...v0.3.1) (2026-12-03)
+
+### Fixed
+
+* field-sized date pickers and unclipped modal labels ([#8](https://github-m134/mngroups/mono-ui/issues/8)) ([fd5d5ff](https://github-m134/mngroups/mono-ui/commit/fd5d5ff63a7932862f719b3c42eb4f04042602dc))
+
 ## 0.3.0 (2026-12-03)
 
 ### Added
