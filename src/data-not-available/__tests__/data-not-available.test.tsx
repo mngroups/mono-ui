@@ -31,6 +31,21 @@ describe("DataNotAvailable", () => {
     expect(screen.queryByText(/belum diperbarui/)).not.toBeInTheDocument();
   });
 
+  it("renders the icon in a tile when there is no image", () => {
+    const { container } = render(<DataNotAvailable icon={<svg data-testid="icon" />} />);
+    const tile = container.querySelector('[data-slot="empty-illustration"]');
+    expect(tile).toContainElement(screen.getByTestId("icon"));
+    expect(tile).not.toHaveClass("cursor-pointer");
+  });
+
+  it("prefers the image over the icon", () => {
+    const { container } = render(
+      <DataNotAvailable image="/empty.png" icon={<svg data-testid="icon" />} />
+    );
+    expect(container.querySelector("img")).not.toBeNull();
+    expect(screen.queryByTestId("icon")).not.toBeInTheDocument();
+  });
+
   it("renders a static image without the pointer cursor", () => {
     const { container } = render(<DataNotAvailable image="/empty.png" />);
     expect(container.querySelector("img")).not.toHaveClass("cursor-pointer");

@@ -14,10 +14,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/**
- * The illustration is loaded from `/empty-image.png` in the app's public folder;
- * Storybook does not ship that file, so only the title shows here.
- */
+/** The built-in inbox icon; no file is needed in the app's public folder. */
 export const Default: Story = {};
 
 /** Clicking the illustration sends the user to `backUrl`, e.g. the list's parent page. */

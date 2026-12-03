@@ -1,10 +1,13 @@
 "use client";
 
 import { cn } from "@mono/utils";
+import type { ReactNode } from "react";
 
 interface DataNotAvailableProps {
   /** Illustration URL (e.g. "/empty-2.png" from the app's public folder). Omit for text only. */
   image?: string;
+  /** Shown in a tinted tile when there is no `image`, e.g. a lucide icon. */
+  icon?: ReactNode;
   /** Ukuran gambar dalam px (width = height). Default: 120 */
   imageSize?: number;
   /** Heading text. Default: "Data belum tersedia". */
@@ -24,6 +27,7 @@ interface DataNotAvailableProps {
  */
 export function DataNotAvailable({
   image,
+  icon,
   imageSize = 120,
   title = "Data belum tersedia",
   description = "Data untuk periode ini belum tersedia atau belum diperbarui. Silahkan coba beberapa saat lagi",
@@ -46,6 +50,17 @@ export function DataNotAvailable({
           className={onImageClick ? "cursor-pointer" : undefined}
           onClick={onImageClick}
         />
+      ) : icon ? (
+        <span
+          data-slot="empty-illustration"
+          className={cn(
+            "flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary [&_svg]:size-8",
+            onImageClick && "cursor-pointer"
+          )}
+          onClick={onImageClick}
+        >
+          {icon}
+        </span>
       ) : null}
       <div>
         <p className="text-lg font-bold text-foreground">{title}</p>

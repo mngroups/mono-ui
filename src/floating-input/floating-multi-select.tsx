@@ -179,7 +179,7 @@ export function FloatingMultiSelect<T extends FieldValues>({
             />
             <Search
               size={16}
-              className="absolute top-3 right-3 -translate-y-1/2 text-muted-foreground"
+              className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground"
             />
           </div>
         );
