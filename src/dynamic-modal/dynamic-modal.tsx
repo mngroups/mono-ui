@@ -184,10 +184,13 @@ export function DynamicModal({
               <div
                 className={cn(
                   "space-y-4",
-                  "md:-mx-6 md:min-h-0 md:flex-1 md:overflow-y-auto md:px-6",
+                  // A scroll box clips what sticks out of it: the first field's floating label
+                  // (half above its border) and focus rings. Pad inside, pull back outside, so
+                  // the content keeps its place.
+                  "md:-mx-6 md:-my-2 md:min-h-0 md:flex-1 md:overflow-y-auto md:px-6 md:py-2",
                   mobileFullHeight && "flex min-h-0 flex-1 flex-col space-y-0",
                   pinnedChrome &&
-                    "max-md:-mx-6 max-md:min-h-0 max-md:flex-1 max-md:overflow-y-auto max-md:px-6"
+                    "max-md:-mx-6 max-md:-my-2 max-md:min-h-0 max-md:flex-1 max-md:overflow-y-auto max-md:px-6 max-md:py-2"
                 )}
               >
                 {children}
