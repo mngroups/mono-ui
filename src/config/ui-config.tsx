@@ -24,8 +24,13 @@ export function UiConfigProvider({
   children,
   ...config
 }: Partial<UiConfig> & { children: ReactNode }) {
+  // An explicit `undefined` (e.g. `timeZone={process.env.X}` unset) keeps the default
+  // instead of overriding it: an undefined `timeZone` would fall back to the machine's zone.
+  const set = Object.fromEntries(
+    Object.entries(config).filter(([, value]) => value !== undefined)
+  ) as Partial<UiConfig>;
   return (
-    <UiConfigContext.Provider value={{ ...DEFAULT_UI_CONFIG, ...config }}>
+    <UiConfigContext.Provider value={{ ...DEFAULT_UI_CONFIG, ...set }}>
       {children}
     </UiConfigContext.Provider>
   );
