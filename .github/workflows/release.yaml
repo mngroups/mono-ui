@@ -16,6 +16,15 @@ on:
           - publish
           - release
         default: prepare-lockfile
+      increment:
+        description: Version bump for the release operation (ignored by the others)
+        required: true
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+        default: patch
 
 permissions:
   contents: write
@@ -63,7 +72,8 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.operation == 'release'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: pnpm release --ci --increment=minor
+          INCREMENT: ${{ inputs.increment }}
+        run: pnpm release --ci --increment="$INCREMENT"
       - name: Upload prepared lockfile
         if: github.event_name == 'workflow_dispatch' && inputs.operation == 'prepare-lockfile'
         uses: actions/upload-artifact@v4

@@ -113,4 +113,4 @@ pnpm lint && pnpm typecheck && pnpm test:coverage && pnpm build && pnpm storyboo
 
 ## Releasing
 
-`pnpm release` (or `pnpm release:rc`) bumps the version, updates `CHANGELOG.md`, tags `v<version>` and pushes. The **Publish** workflow publishes the tag to this project's GitLab Package Registry (pre-releases go to the `next` dist-tag). Configure the GitHub Actions secret `GITLAB_NPM_TOKEN` and variables `GITLAB_PACKAGE_GROUP_ID` and `GITLAB_PACKAGE_PROJECT_ID` as described in `@mono/utils`'s README.
+`pnpm release` (or `pnpm release:rc`) bumps the version, updates `CHANGELOG.md`, tags `v<version>` and pushes. The **Publish** workflow publishes the tag to this project's GitLab Package Registry (pre-releases go to the `next` dist-tag). Configure the GitHub Actions secret `GITLAB_NPM_TOKEN` and variables `GITLAB_PACKAGE_GROUP_ID` and `GITLAB_PACKAGE_PROJECT_ID` as described in `@mono/utils`'s README. You can also release from GitHub: run **Publish** with `operation: release` and an `increment` (`patch`, `minor` or `major`); it writes CHANGELOG links against github.com and creates the GitHub release.
