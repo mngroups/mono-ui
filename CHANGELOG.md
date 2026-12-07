@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.5 (2026-12-07)
+
+### Fixed
+
+* keep long floating labels on one line inside the outline ([#14](https://github.com/mngroups/mono-ui/issues/14)) ([40936d6](https://github.com/mngroups/mono-ui/commit/40936d64d0b8537281b7547da851df4762581268))
+
 ## 0.3.4 (2026-12-07)
 
 ### Fixed
