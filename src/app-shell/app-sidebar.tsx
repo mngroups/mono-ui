@@ -222,7 +222,8 @@ export function AppSidebar({
       <>
         <SidebarHeader
           className={cn(
-            "flex flex-row items-center justify-between gap-2",
+            // items-start: a tall brand (logo, caption, org chip) keeps the toggle on its top row.
+            "flex flex-row items-start justify-between gap-2",
             modern ? "px-5 pt-6 pb-2" : "px-4 pt-3"
           )}
         >
