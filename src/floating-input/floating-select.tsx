@@ -11,6 +11,7 @@ import { FormField, FormItem, FormMessage } from "../ui/form.js";
 import { PlainButton } from "../ui/plain-button.js";
 import { Select, SelectContent, SelectItem, SelectTrigger } from "../ui/select.js";
 import { Skeleton } from "../ui/skeleton.js";
+import { LABEL_FIT_SELECT } from "./floating-input.js";
 
 export interface SelectOption<TExtra = unknown> {
   label: string;
@@ -271,8 +272,7 @@ export function FloatingSelect<T extends FieldValues, TExtra = unknown>({
                   <legend
                     className={cn(
                       "invisible inline-block h-px overflow-hidden text-xs leading-none whitespace-nowrap select-none",
-                      "transition-[max-width] duration-200 ease-out",
-                      shouldFloat ? "max-w-full px-2" : "max-w-[0.01px]",
+                      shouldFloat ? "max-w-[calc(100%-1rem)] px-2" : "max-w-[0.01px]",
                       prefix ? "ml-9" : "ml-2"
                     )}
                   >
@@ -451,8 +451,10 @@ export function FloatingSelect<T extends FieldValues, TExtra = unknown>({
               {!disableFloating && (
                 <label
                   htmlFor={fieldId}
+                  title={label}
                   className={cn(
                     "pointer-events-none absolute z-10 px-1 leading-none select-none",
+                    LABEL_FIT_SELECT,
                     "transition-all duration-200 ease-out",
                     prefix ? "left-10" : "left-3",
                     shouldFloat

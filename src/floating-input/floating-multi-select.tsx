@@ -11,6 +11,7 @@ import { FormField, FormItem, FormMessage } from "../ui/form.js";
 import { PlainButton } from "../ui/plain-button.js";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover.js";
 import { Skeleton } from "../ui/skeleton.js";
+import { LABEL_FIT_SELECT } from "./floating-input.js";
 
 export interface MultiSelectOption {
   label: string;
@@ -229,8 +230,7 @@ export function FloatingMultiSelect<T extends FieldValues>({
                 <legend
                   className={cn(
                     "invisible inline-block h-px overflow-hidden text-xs leading-none whitespace-nowrap select-none",
-                    "transition-[max-width] duration-200 ease-out",
-                    shouldFloat ? "ml-2 max-w-full px-2" : "ml-2 max-w-[0.01px]"
+                    shouldFloat ? "ml-2 max-w-[calc(100%-1rem)] px-2" : "ml-2 max-w-[0.01px]"
                   )}
                 >
                   {label}
@@ -289,8 +289,10 @@ export function FloatingMultiSelect<T extends FieldValues>({
 
               <label
                 htmlFor={fieldId}
+                title={label}
                 className={cn(
                   "pointer-events-none absolute z-10 px-1 leading-none select-none",
+                  LABEL_FIT_SELECT,
                   "left-3 transition-all duration-200 ease-out",
                   shouldFloat
                     ? "top-0 -translate-y-1/2 text-xs"

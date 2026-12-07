@@ -5,7 +5,7 @@ import type * as React from "react";
 import type { Control, FieldValues, Path } from "react-hook-form";
 import { FormField, FormItem, FormMessage } from "../ui/form.js";
 import { Textarea } from "../ui/textarea.js";
-import { FLOATED_LABEL, FLOATED_LEGEND } from "./floating-input.js";
+import { FLOATED_LABEL, FLOATED_LEGEND, LABEL_FIT } from "./floating-input.js";
 
 interface FloatingTextareaProps<T extends FieldValues>
   extends Omit<React.ComponentProps<typeof Textarea>, "name" | "defaultValue"> {
@@ -63,14 +63,16 @@ export function FloatingTextarea<T extends FieldValues>({
                   hasError ? "border-destructive" : "border-border peer-focus:border-primary"
                 )}
               >
-                <legend className="invisible ml-2 inline-block h-px max-w-[0.01px] overflow-hidden text-xs leading-none whitespace-nowrap transition-[max-width] duration-200 ease-out select-none">
+                <legend className="invisible ml-2 inline-block h-px max-w-[0.01px] overflow-hidden text-xs leading-none whitespace-nowrap select-none">
                   {label}
                 </legend>
               </fieldset>
               <label
                 htmlFor={id}
+                title={label}
                 className={cn(
                   "absolute top-[22px] left-3 z-10 -translate-y-1/2 cursor-text px-1 text-sm leading-none select-none",
+                  LABEL_FIT,
                   "transition-all duration-200 ease-out",
                   FLOATED_LABEL,
                   hasError ? "text-destructive" : "text-muted-foreground"

@@ -7,7 +7,7 @@ import { useForm } from "react-hook-form";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { Form } from "../../ui/form.js";
-import { FLOATED_LABEL, FloatingInput } from "../floating-input.js";
+import { FLOATED_LABEL, FLOATED_LEGEND, FloatingInput } from "../floating-input.js";
 import { FloatingTextarea } from "../floating-textarea.js";
 
 const schema = z.object({ name: z.string().min(1, "Nama wajib diisi") });
@@ -273,5 +273,65 @@ describe("FLOATED_LABEL", () => {
     ]) {
       expect(FLOATED_LABEL.split(" ")).toContain(`${variant}:top-0`);
     }
+  });
+});
+
+const LONG = "Ceritakan masalah utama yang ingin diselesaikan lewat project ini *";
+
+describe("long labels", () => {
+  // A long label must stay on one line inside the border, with the full text on hover,
+  // instead of wrapping over the outline and the value.
+  it("keeps a FloatingInput label on one line inside the field", () => {
+    render(
+      <Harness>{(control) => <FloatingInput control={control} name="name" label={LONG} />}</Harness>
+    );
+    const label = screen.getByText(LONG, { selector: "label" });
+    expect(label).toHaveClass("truncate", "max-w-[calc(100%-1.5rem)]");
+    expect(label).toHaveAttribute("title", LONG);
+  });
+
+  it("leaves room for the prefix when it caps the width", () => {
+    render(
+      <Harness>
+        {(control) => <FloatingInput control={control} name="name" label={LONG} prefix="Rp" />}
+      </Harness>
+    );
+    expect(screen.getByText(LONG, { selector: "label" })).toHaveClass("max-w-[calc(100%-3.25rem)]");
+  });
+
+  it("keeps a FloatingTextarea label on one line inside the field", () => {
+    render(
+      <Harness>
+        {(control) => <FloatingTextarea control={control} name="name" label={LONG} />}
+      </Harness>
+    );
+    const label = screen.getByText(LONG, { selector: "label" });
+    expect(label).toHaveClass("truncate", "max-w-[calc(100%-1.5rem)]");
+    expect(label).toHaveAttribute("title", LONG);
+  });
+
+  it("caps the notch at the field width", () => {
+    expect(FLOATED_LEGEND).not.toMatch(/max-w-full/);
+    expect(FLOATED_LEGEND.split(" ")).toContain("peer-focus:[&>legend]:max-w-[calc(100%-1rem)]");
+  });
+});
+
+describe("notch", () => {
+  // Chrome can leave the old border paint while a legend's width animates, so the border ran
+  // through a floated label. The notch now changes at once; only the label animates.
+  it("opens the notch without a width transition", () => {
+    const { container } = render(
+      <Harness>
+        {(control) => (
+          <>
+            <FloatingInput control={control} name="name" label="Nama" />
+            <FloatingTextarea control={control} name="name" label="Catatan" />
+          </>
+        )}
+      </Harness>
+    );
+    const legends = container.querySelectorAll("legend");
+    expect(legends).toHaveLength(2);
+    for (const legend of legends) expect(legend.className).not.toMatch(/transition/);
   });
 });

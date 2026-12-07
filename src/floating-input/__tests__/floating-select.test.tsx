@@ -428,3 +428,23 @@ describe("FloatingSelect", () => {
     });
   });
 });
+
+describe("FloatingSelect long label", () => {
+  it("keeps the label on one line, clear of the chevron", () => {
+    const long = "Pilih kategori pekerjaan yang paling sesuai dengan kebutuhan Anda";
+    function Long() {
+      const form = useForm({ defaultValues: { category: "" } });
+      return (
+        <Form {...form}>
+          <FloatingSelect control={form.control} name="category" label={long} options={OPTIONS} />
+        </Form>
+      );
+    }
+    render(<Long />);
+    const label = screen.getByText(long, { selector: "label" });
+    expect(label).toHaveClass("truncate", "max-w-[calc(100%-3.5rem)]");
+    expect(label).toHaveAttribute("title", long);
+    // The notch changes at once: an animated legend left a stale border paint in Chrome.
+    expect(label.parentElement?.querySelector("legend")?.className).not.toMatch(/transition/);
+  });
+});
