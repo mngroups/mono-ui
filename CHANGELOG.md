@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.4 (2026-12-07)
+
+### Fixed
+
+* keep the sidebar collapse toggle on the brand's top row ([#13](https://github.com/mngroups/mono-ui/issues/13)) ([d98e08a](https://github.com/mngroups/mono-ui/commit/d98e08ac97998d183a21b3a3b8446489d541618f))
+
 ## 0.3.3 (2026-12-04)
 
 ## [0.3.2](https://github.com/mngroups/mono-ui/compare/v0.3.1...v0.3.2) (2026-12-03)
