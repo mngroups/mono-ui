@@ -63,7 +63,7 @@ export function FloatingTextarea<T extends FieldValues>({
                   hasError ? "border-destructive" : "border-border peer-focus:border-primary"
                 )}
               >
-                <legend className="invisible ml-2 inline-block h-px max-w-[0.01px] overflow-hidden text-xs leading-none whitespace-nowrap transition-[max-width] duration-200 ease-out select-none">
+                <legend className="invisible ml-2 inline-block h-px max-w-[0.01px] overflow-hidden text-xs leading-none whitespace-nowrap select-none">
                   {label}
                 </legend>
               </fieldset>

@@ -187,5 +187,7 @@ describe("FloatingMultiSelect long label", () => {
     const label = screen.getByText(long, { selector: "label" });
     expect(label).toHaveClass("truncate", "max-w-[calc(100%-3.5rem)]");
     expect(label).toHaveAttribute("title", long);
+    // The notch changes at once: an animated legend left a stale border paint in Chrome.
+    expect(label.parentElement?.querySelector("legend")?.className).not.toMatch(/transition/);
   });
 });

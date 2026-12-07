@@ -202,7 +202,6 @@ export function FloatingInput<T extends FieldValues>({
                   <legend
                     className={cn(
                       "invisible inline-block h-px overflow-hidden text-xs leading-none whitespace-nowrap select-none",
-                      "transition-[max-width] duration-200 ease-out",
                       "max-w-[0.01px]",
                       prefix ? "ml-9" : "ml-2"
                     )}

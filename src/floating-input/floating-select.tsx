@@ -272,7 +272,6 @@ export function FloatingSelect<T extends FieldValues, TExtra = unknown>({
                   <legend
                     className={cn(
                       "invisible inline-block h-px overflow-hidden text-xs leading-none whitespace-nowrap select-none",
-                      "transition-[max-width] duration-200 ease-out",
                       shouldFloat ? "max-w-[calc(100%-1rem)] px-2" : "max-w-[0.01px]",
                       prefix ? "ml-9" : "ml-2"
                     )}

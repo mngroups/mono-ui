@@ -315,3 +315,23 @@ describe("long labels", () => {
     expect(FLOATED_LEGEND.split(" ")).toContain("peer-focus:[&>legend]:max-w-[calc(100%-1rem)]");
   });
 });
+
+describe("notch", () => {
+  // Chrome can leave the old border paint while a legend's width animates, so the border ran
+  // through a floated label. The notch now changes at once; only the label animates.
+  it("opens the notch without a width transition", () => {
+    const { container } = render(
+      <Harness>
+        {(control) => (
+          <>
+            <FloatingInput control={control} name="name" label="Nama" />
+            <FloatingTextarea control={control} name="name" label="Catatan" />
+          </>
+        )}
+      </Harness>
+    );
+    const legends = container.querySelectorAll("legend");
+    expect(legends).toHaveLength(2);
+    for (const legend of legends) expect(legend.className).not.toMatch(/transition/);
+  });
+});
