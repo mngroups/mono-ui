@@ -62,7 +62,18 @@ interface FloatingInputProps<T extends FieldValues> extends BaseInputProps {
 // (not one selector list) because a browser that doesn't know one of the
 // pseudo-classes would drop the whole rule.
 export const FLOATED_LEGEND =
-  "peer-focus:[&>legend]:max-w-full peer-focus:[&>legend]:px-2 peer-[:not(:placeholder-shown)]:[&>legend]:max-w-full peer-[:not(:placeholder-shown)]:[&>legend]:px-2 peer-[:autofill]:[&>legend]:max-w-full peer-[:autofill]:[&>legend]:px-2 peer-[:-webkit-autofill]:[&>legend]:max-w-full peer-[:-webkit-autofill]:[&>legend]:px-2";
+  "peer-focus:[&>legend]:max-w-[calc(100%-1rem)] peer-focus:[&>legend]:px-2 peer-[:not(:placeholder-shown)]:[&>legend]:max-w-[calc(100%-1rem)] peer-[:not(:placeholder-shown)]:[&>legend]:px-2 peer-[:autofill]:[&>legend]:max-w-[calc(100%-1rem)] peer-[:autofill]:[&>legend]:px-2 peer-[:-webkit-autofill]:[&>legend]:max-w-[calc(100%-1rem)] peer-[:-webkit-autofill]:[&>legend]:px-2";
+
+/**
+ * A label stays on one line inside the outline, however long: a wrapped label would run over
+ * the border and the value once it floats. `py-0.5` keeps descenders clear of the clip.
+ * The full text stays on the element's `title`.
+ */
+export const LABEL_FIT = "max-w-[calc(100%-1.5rem)] truncate py-0.5";
+/** `LABEL_FIT` beside a prefix, which takes the label's left inset to 2.5rem. */
+const LABEL_FIT_PREFIX = "max-w-[calc(100%-3.25rem)] truncate py-0.5";
+/** `LABEL_FIT` for the selects: also clear of the chevron on the right. */
+export const LABEL_FIT_SELECT = "max-w-[calc(100%-3.5rem)] truncate py-0.5";
 
 export const FLOATED_LABEL =
   "peer-focus:top-0 peer-focus:text-xs peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:text-xs peer-[:autofill]:top-0 peer-[:autofill]:text-xs peer-[:-webkit-autofill]:top-0 peer-[:-webkit-autofill]:text-xs";
@@ -183,7 +194,7 @@ export function FloatingInput<T extends FieldValues>({
                 className={cn(
                   "pointer-events-none absolute inset-0 m-0 min-w-0 rounded-xl border p-0",
                   FLOATED_LEGEND,
-                  shouldFloat && "[&>legend]:max-w-full [&>legend]:px-2",
+                  shouldFloat && "[&>legend]:max-w-[calc(100%-1rem)] [&>legend]:px-2",
                   hasError ? "border-destructive" : "border-border peer-focus:border-primary"
                 )}
               >
@@ -210,10 +221,11 @@ export function FloatingInput<T extends FieldValues>({
               {!disableFloating && (
                 <label
                   htmlFor={inputId}
+                  title={label}
                   className={cn(
                     "pointer-events-auto absolute z-10 cursor-text px-1 leading-none select-none",
                     "transition-all duration-200 ease-out",
-                    prefix ? "left-10" : "left-3",
+                    prefix ? cn("left-10", LABEL_FIT_PREFIX) : cn("left-3", LABEL_FIT),
                     "top-1/2 -translate-y-1/2 text-sm",
                     FLOATED_LABEL,
                     shouldFloat && "top-0 text-xs",

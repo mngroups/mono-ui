@@ -179,3 +179,13 @@ describe("FloatingMultiSelect (mobile)", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 });
+
+describe("FloatingMultiSelect long label", () => {
+  it("keeps the label on one line, clear of the chevron", () => {
+    const long = "Pilih semua site yang ikut dalam project ini beserta cabangnya";
+    render(<Harness label={long} />);
+    const label = screen.getByText(long, { selector: "label" });
+    expect(label).toHaveClass("truncate", "max-w-[calc(100%-3.5rem)]");
+    expect(label).toHaveAttribute("title", long);
+  });
+});
