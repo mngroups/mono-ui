@@ -104,20 +104,28 @@ export default function PdfViewer({
   const containerWidth = useElementWidth(scrollRef);
   const [state, setState] = useState<{ doc: PDFDocumentProxy; ratio: number } | null>(null);
 
+  // Read through a ref: a caller's inline `onError` must not restart the load.
+  const onErrorRef = useRef(onError);
+  onErrorRef.current = onError;
+
   useEffect(() => {
+    // pdf.js rejects a destroyed load with a plain Error("Loading aborted"), so a load this
+    // effect gave up on (unmount, StrictMode re-run, new url) is ignored by flag, not by name.
+    let destroyed = false;
     const task = getDocument({ url });
     task.promise
       .then(async (doc) => {
         const { width, height } = (await doc.getPage(1)).getViewport({ scale: 1 });
-        setState({ doc, ratio: height / width || A4_RATIO });
+        if (!destroyed) setState({ doc, ratio: height / width || A4_RATIO });
       })
       .catch((err: Error) => {
-        if (err?.name !== "AbortException") onError();
+        if (!destroyed && err?.name !== "AbortException") onErrorRef.current();
       });
     return () => {
+      destroyed = true;
       task.destroy();
     };
-  }, [url, onError]);
+  }, [url]);
 
   const pageWidth = Math.floor(containerWidth * scale);
 

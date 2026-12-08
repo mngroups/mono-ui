@@ -276,4 +276,37 @@ describe("PdfViewer", () => {
     await act(async () => {});
     expect(onError).toHaveBeenCalledTimes(expected);
   });
+
+  // pdf.js rejects a destroyed load with a plain Error("Loading aborted"), not an
+  // AbortException: a remount (StrictMode) or a re-run showed "File gagal dimuat".
+  it("ignores the failure of a load it destroyed", async () => {
+    const load = deferred<unknown>();
+    getDocument.mockReturnValue({ promise: load.promise, destroy: vi.fn() });
+    const onError = vi.fn();
+    const { unmount } = render(<PdfViewer url="/a.pdf" scale={1} onError={onError} />);
+    unmount();
+    await act(async () => load.reject(new Error("Loading aborted")));
+    expect(onError).not.toHaveBeenCalled();
+  });
+
+  it("keeps the load when only onError changes", async () => {
+    const destroy = loadDocument(1, async () => fakePage().page);
+    getDocument.mockClear();
+    const { rerender } = render(<PdfViewer url="/a.pdf" scale={1} onError={vi.fn()} />);
+    rerender(<PdfViewer url="/a.pdf" scale={1} onError={vi.fn()} />);
+    await act(async () => {});
+    expect(getDocument).toHaveBeenCalledTimes(1);
+    expect(destroy).not.toHaveBeenCalled();
+  });
+
+  it("drops a document that finishes loading after unmount", async () => {
+    const firstPage = deferred<unknown>();
+    loadDocument(1, () => firstPage.promise);
+    const onError = vi.fn();
+    const { unmount } = render(<PdfViewer url="/a.pdf" scale={1} onError={onError} />);
+    await act(async () => {});
+    unmount();
+    await act(async () => firstPage.resolve(fakePage().page));
+    expect(onError).not.toHaveBeenCalled();
+  });
 });
