@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.6 (2026-12-08)
+
+### Fixed
+
+* don't report a destroyed PDF load as a failed file ([#15](https://github.com/mngroups/mono-ui/issues/15)) ([6cba6d4](https://github.com/mngroups/mono-ui/commit/6cba6d465a864582e05aad89dbad506e0b6a5ac5))
+
 ## 0.3.5 (2026-12-07)
 
 ### Fixed
