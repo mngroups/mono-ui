@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.7 (2026-12-11)
+
+### Added
+
+* thousands separators in FloatingInput ([#16](https://github.com/mngroups/mono-ui/issues/16)) ([7ca526b](https://github.com/mngroups/mono-ui/commit/7ca526b5db864c946e76fbe8e3f948edd15ecdb1))
+
 ## 0.3.6 (2026-12-08)
 
 ### Fixed
