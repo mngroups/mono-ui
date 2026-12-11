@@ -31,6 +31,39 @@ interface FloatingInputProps<T extends FieldValues> extends BaseInputProps {
    * still sees "" — forms use this to avoid disabling submit on a filled field.
    */
   onAutofillChange?: (autofilled: boolean) => void;
+  /**
+   * A whole number shown with Indonesian thousands separators ("1.500.000") while typing.
+   * Non-digits are dropped, the caret stays after the same digit, and the form value is the
+   * formatted text: parse it back with the app's own reader (dots removed).
+   */
+  thousands?: boolean;
+}
+
+/** `"1500000"` or `"Rp 1.500.000"` → `"1.500.000"`; only the digits count, leading zeros go. */
+export function formatThousands(text: string): string {
+  const digits = text.replace(/\D/g, "").replace(/^0+(?=\d)/, "");
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}
+
+/** Where the caret goes in `formatted` so that `digitsBefore` digits sit to its left. */
+function caretAfterDigits(formatted: string, digitsBefore: number): number {
+  let seen = 0;
+  // -1 (no digit before the caret) + 1 puts it at the start.
+  return [...formatted].findIndex((ch) => /\d/.test(ch) && ++seen === digitsBefore) + 1;
+}
+
+/** Reformats the input in place, keeping the caret after the digit it followed. */
+function reformat(input: HTMLInputElement): string {
+  // A text input always has a selection, so `selectionStart` is never null here.
+  const caret = input.selectionStart as number;
+  const typedBefore = input.value.slice(0, caret).replace(/\D/g, "");
+  const leadingZeros =
+    input.value.replace(/\D/g, "").length - formatThousands(input.value).replace(/\D/g, "").length;
+  const next = formatThousands(input.value);
+  input.value = next;
+  const pos = caretAfterDigits(next, Math.max(0, typedBefore.length - leadingZeros));
+  input.setSelectionRange(pos, pos);
+  return next;
 }
 
 // The float state is driven purely by CSS, never by React state. Browsers hide
@@ -106,6 +139,7 @@ export function FloatingInput<T extends FieldValues>({
   suffix,
   disableFloating = false,
   onAutofillChange,
+  thousands = false,
   className,
   ...inputProps
 }: FloatingInputProps<T>) {
@@ -174,6 +208,12 @@ export function FloatingInput<T extends FieldValues>({
               <Input
                 {...field}
                 {...inputProps}
+                {...(thousands && {
+                  inputMode: "numeric",
+                  value: formatThousands(String(field.value)), // undefined → "undefined" → no digits → ""
+                  onChange: (event: React.ChangeEvent<HTMLInputElement>) =>
+                    field.onChange(reformat(event.target)),
+                })}
                 id={inputId}
                 type={type}
                 style={{ height: "100%" }}
