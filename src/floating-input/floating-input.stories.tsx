@@ -115,6 +115,11 @@ export const WithError: Story = {
 };
 
 /** `disableFloating` turns the label into a plain placeholder. */
+/** Whole numbers with thousands separators while typing; the form value is the formatted text. */
+export const Thousands: Story = {
+  args: { name: "price", label: "Harga", thousands: true, prefix: "Rp" },
+};
+
 export const PlaceholderOnly: Story = {
   args: { disableFloating: true, label: "Catatan singkat" },
 };
