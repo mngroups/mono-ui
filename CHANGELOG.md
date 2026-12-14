@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.8 (2026-12-14)
+
+### Fixed
+
+* mark only the most specific menu page as current ([#17](https://github.com/mngroups/mono-ui/issues/17)) ([c8634bd](https://github.com/mngroups/mono-ui/commit/c8634bd571439a3cf363a61f56dce6ea081440ef))
+
 ## 0.3.7 (2026-12-11)
 
 ### Added
