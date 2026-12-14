@@ -34,6 +34,21 @@ const MENU: AppShellEntry[] = [
   },
 ];
 
+/** A group whose first page is the parent route of another page. */
+const NESTED_MENU: AppShellEntry[] = [
+  { href: "/dashboard", label: "Dashboard", icon: Home },
+  {
+    kind: "group",
+    id: "pengaturan",
+    label: "Pengaturan",
+    icon: Settings,
+    children: [
+      { href: "/pengaturan", label: "Toko" },
+      { href: "/pengaturan/tagihan", label: "Tagihan" },
+    ],
+  },
+];
+
 const BOTTOM_NAV: AppShellNavItem[] = [
   { href: "/dashboard", label: "Beranda", icon: Home },
   { href: "/alert", label: "Notifikasi", icon: Bell },
@@ -115,6 +130,16 @@ describe("AppShell on desktop", () => {
       </AppShell>
     );
     expect(within(sidebar(container)).getByText("MoNo")).toBeInTheDocument();
+  });
+
+  it("marks only the most specific page when one page sits below another", () => {
+    renderShell({ menu: NESTED_MENU, pathname: "/pengaturan/tagihan" });
+    const panel = screen.getByRole("navigation", { name: "Pengaturan" });
+    expect(within(panel).getByRole("link", { name: "Tagihan" })).toHaveAttribute(
+      "aria-current",
+      "page"
+    );
+    expect(within(panel).getByRole("link", { name: "Toko" })).not.toHaveAttribute("aria-current");
   });
 
   it("shows the rail only when collapsed on a group's route", () => {
@@ -288,6 +313,21 @@ describe("AppShell on mobile", () => {
       within(screen.getByTestId("app-shell-mobile-settings")).getByTestId("menu-unit-config")
     );
     expect(screen.queryByTestId("app-shell-mobile-settings")).not.toBeInTheDocument();
+  });
+
+  it("marks only the most specific page in Pengaturan", async () => {
+    mobile.value = true;
+    const user = userEvent.setup();
+    renderShell({ menu: NESTED_MENU, pathname: "/pengaturan/tagihan", bottomNav: BOTTOM_NAV });
+    await user.click(screen.getByRole("button", { name: "Pengaturan" }));
+    const settings = screen.getByTestId("app-shell-mobile-settings");
+    expect(within(settings).getByRole("link", { name: "Tagihan" })).toHaveAttribute(
+      "aria-current",
+      "page"
+    );
+    expect(within(settings).getByRole("link", { name: "Toko" })).not.toHaveAttribute(
+      "aria-current"
+    );
   });
 
   it("closes Pengaturan on navigation and marks the current page in it", async () => {

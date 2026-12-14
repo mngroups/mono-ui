@@ -7,6 +7,7 @@ import {
   appShellMenuWithout,
   filterAppShellMenu,
   findActiveAppShellEntry,
+  findActiveMenuHref,
   isAppShellGroup,
   isAppShellMenuPage,
   isRouteActive,
@@ -26,7 +27,28 @@ const GROUP: AppShellGroup = {
 };
 const MENU: AppShellEntry[] = [{ href: "/dashboard", label: "Dashboard", icon: Home }, GROUP];
 
+const NESTED: AppShellGroup = {
+  kind: "group",
+  id: "pengaturan",
+  label: "Pengaturan",
+  icon: Truck,
+  children: [
+    { href: "/pengaturan", label: "Toko" },
+    { href: "/pengaturan/tagihan", label: "Tagihan" },
+  ],
+};
+
 describe("app shell menu helpers", () => {
+  it("marks only the most specific menu page when one page sits below another", () => {
+    const menu: AppShellEntry[] = [MENU[0], NESTED];
+    expect(findActiveMenuHref(menu, "/pengaturan/tagihan")).toBe("/pengaturan/tagihan");
+    expect(findActiveMenuHref(menu, "/pengaturan/tagihan/9")).toBe("/pengaturan/tagihan");
+    expect(findActiveMenuHref(menu, "/pengaturan")).toBe("/pengaturan");
+    expect(findActiveMenuHref(menu, "/pengaturan/lain")).toBe("/pengaturan");
+    expect(findActiveMenuHref(menu, "/dashboard/3")).toBe("/dashboard");
+    expect(findActiveMenuHref(menu, "/other")).toBeUndefined();
+  });
+
   it("matches a route and the pages below it, not lookalike prefixes", () => {
     expect(isRouteActive("/fuel", "/fuel")).toBe(true);
     expect(isRouteActive("/fuel", "/fuel/42")).toBe(true);

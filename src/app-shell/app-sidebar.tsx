@@ -11,6 +11,7 @@ import {
   appShellEntryHref,
   appShellEntryMatches,
   findActiveAppShellEntry,
+  findActiveMenuHref,
   isAppShellGroup,
   isRouteActive,
 } from "./menu.js";
@@ -88,6 +89,7 @@ export function AppSidebar({
   const nestedGroup = active && isAppShellGroup(active) ? active : null;
 
   const isActive = (href: string) => isRouteActive(href, pathname);
+  const activeHref = findActiveMenuHref(menu, pathname);
 
   const collapseToggle = (
     <PlainButton
@@ -140,7 +142,7 @@ export function AppSidebar({
     { child = false, groupRow = false }: { child?: boolean; groupRow?: boolean } = {}
   ) => {
     const Icon = link.icon;
-    const current = !groupRow && isActive(link.href);
+    const current = !groupRow && link.href === activeHref;
     return (
       <Link
         key={link.href}

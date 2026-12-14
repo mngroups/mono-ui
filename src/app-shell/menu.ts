@@ -9,6 +9,22 @@ export function isRouteActive(href: string, pathname: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+/**
+ * The menu page the route belongs to: the longest matching href, so a page below another
+ * (`/pengaturan/tagihan` under `/pengaturan`) marks only itself.
+ */
+export function findActiveMenuHref(entries: AppShellEntry[], pathname: string): string | undefined {
+  let best: string | undefined;
+  for (const entry of entries) {
+    for (const link of isAppShellGroup(entry) ? entry.children : [entry]) {
+      if (isRouteActive(link.href, pathname) && link.href.length > (best?.length ?? -1)) {
+        best = link.href;
+      }
+    }
+  }
+  return best;
+}
+
 /** Where the entry links to: a group opens its first child. */
 export function appShellEntryHref(entry: AppShellEntry): string {
   return isAppShellGroup(entry) ? entry.children[0].href : entry.href;
