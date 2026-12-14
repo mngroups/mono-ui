@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar.js";
 import { PlainButton } from "../ui/plain-button.js";
 import { Skeleton } from "../ui/skeleton.js";
-import { isAppShellGroup, isRouteActive } from "./menu.js";
+import { findActiveMenuHref, isAppShellGroup, isRouteActive } from "./menu.js";
 import type {
   AppShellEntry,
   AppShellItem,
@@ -100,12 +100,12 @@ export function MobileSettings({
   linkComponent: Link,
   onNavigate,
 }: MobileSettingsProps) {
-  const rowClass = (href?: string) =>
-    cn(ROW, href !== undefined && isRouteActive(href, pathname) ? ROW_ACTIVE : ROW_IDLE);
+  const activeHref = findActiveMenuHref(menu, pathname);
+  const rowClass = (current: boolean) => cn(ROW, current ? ROW_ACTIVE : ROW_IDLE);
 
   const linkRow = (link: AppShellLink) => {
     const Icon = link.icon;
-    const current = isRouteActive(link.href, pathname);
+    const current = link.href === activeHref;
     return (
       <Link
         key={link.href}
@@ -113,7 +113,7 @@ export function MobileSettings({
         aria-current={current ? "page" : undefined}
         data-testid={link.testId}
         onClick={onNavigate}
-        className={rowClass(link.href)}
+        className={rowClass(current)}
       >
         {Icon && <Icon className="size-5 shrink-0" />}
         <span className="min-w-0 flex-1 truncate">{link.label}</span>
@@ -174,7 +174,7 @@ export function MobileSettings({
                 aria-current={isRouteActive(item.href, pathname) ? "page" : undefined}
                 data-testid={item.testId}
                 onClick={onNavigate}
-                className={rowClass(item.href)}
+                className={rowClass(isRouteActive(item.href, pathname))}
               >
                 {item.icon}
                 <span className="min-w-0 flex-1 truncate">{item.label}</span>
@@ -189,7 +189,7 @@ export function MobileSettings({
                   onNavigate();
                   item.onSelect?.();
                 }}
-                className={rowClass()}
+                className={rowClass(false)}
               >
                 {item.icon}
                 <span className="min-w-0 flex-1 truncate">{item.label}</span>
