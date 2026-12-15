@@ -12,4 +12,6 @@
 
 .dark {
   --brand-soft: #0a2a33;
+  /* --brand-light is under 4.5:1 as text on its own tint. */
+  --primary-text: #14b8ff;
 }

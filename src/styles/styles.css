@@ -24,6 +24,9 @@
   --popover-foreground: #0f172a;
 
   --primary: var(--brand);
+  /* Coloured text (text-primary). Same as the fill unless an organization's hero colour
+     needs a darker or lighter shade to stay readable (brandTokens). */
+  --primary-text: var(--primary);
   --primary-foreground: white;
 
   --secondary: #f1f5f9;
@@ -33,6 +36,7 @@
   --muted-foreground: #475569;
 
   --destructive: #dc2626;
+  --destructive-text: var(--destructive);
   --destructive-foreground: white;
 
   --accent: var(--brand-soft);
@@ -80,6 +84,7 @@
   --popover-foreground: #f1f5f9;
 
   --primary: var(--brand-light);
+  --primary-text: var(--primary);
   --primary-foreground: #1e252e;
 
   --secondary: #2c3540;
@@ -88,7 +93,9 @@
   --muted: #2c3540;
   --muted-foreground: #94a3b8;
 
-  --destructive: oklch(0.65 0.19 22);
+  /* White text needs the deeper red; red text on dark surfaces needs a lighter one. */
+  --destructive: #dc2626;
+  --destructive-text: #fca5a5;
   --destructive-foreground: white;
 
   --accent: var(--brand-soft);
@@ -122,6 +129,7 @@
   --color-foreground: var(--foreground);
 
   --color-primary: var(--primary);
+  --text-color-primary: var(--primary-text);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-strong: var(--primary-strong);
 
@@ -132,6 +140,7 @@
   --color-accent-foreground: var(--accent-foreground);
 
   --color-destructive: var(--destructive);
+  --text-color-destructive: var(--destructive-text);
   --color-destructive-foreground: var(--destructive-foreground);
 
   --color-border: var(--border);

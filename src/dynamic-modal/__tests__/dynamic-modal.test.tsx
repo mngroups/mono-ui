@@ -146,6 +146,8 @@ describe("DynamicModal", () => {
     );
     const sheet = screen.getByTestId("modal").parentElement as HTMLElement;
     expect(sheet).toHaveClass("max-md:max-h-[92dvh]", "max-md:overflow-y-auto");
+    // Without this, vaul's 200%-high ::after scrolls as blank space under the form.
+    expect(sheet).toHaveClass("max-md:after:hidden!");
     expect(sheet).not.toHaveClass("max-md:flex-col");
   });
 

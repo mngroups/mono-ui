@@ -36,6 +36,20 @@ Components never use raw colours. They read semantic CSS variables (shadcn/ui to
 
 ---
 
+## One hero colour, chosen at runtime
+
+When each organization picks its own colour, `brandTokens(heroColor, mode)` from `@mono/ui/brand` returns the CSS variables to set on `<html>`. It runs on the server too, so there is no flash.
+
+```tsx
+import { brandTokens } from "@mono/ui/brand";
+
+<html className={mode === "dark" ? "dark" : undefined} style={brandTokens("#e11d48", mode)}>
+```
+
+Fills keep the exact colour unless it would disappear into the page: a navy is brightened in dark mode, and white is darkened in light mode. Coloured text (`text-primary` reads `--primary-text`) is darkened or lightened until it reaches 4.5:1, so any colour works.
+
+---
+
 ## Override any token
 
 Any token from [Colors](?path=/docs/design-tokens-colors--docs), [Typography](?path=/docs/design-tokens-typography--docs) or [Radius & Spacing](?path=/docs/design-tokens-radius-spacing--docs) can be overridden the same way, for light (`:root`) and dark (`.dark`):

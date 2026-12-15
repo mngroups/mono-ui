@@ -184,7 +184,9 @@ export function MultiSelectOptionDropdown({
               <span
                 className={cn(
                   "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border md:h-4 md:w-4",
-                  checked ? "border-primary bg-primary text-white" : "border-foreground/30"
+                  checked
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-foreground/30"
                 )}
               >
                 {checked && <Check size={12} strokeWidth={3} />}
@@ -525,7 +527,9 @@ export function MultiSelectDropdown({ label, options, value, onChange }: MultiSe
                   <span
                     className={cn(
                       "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border md:h-4 md:w-4",
-                      checked ? "border-primary bg-primary text-white" : "border-foreground/30"
+                      checked
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-foreground/30"
                     )}
                   >
                     {checked && <Check size={12} strokeWidth={3} />}
