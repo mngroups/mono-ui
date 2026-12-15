@@ -33,7 +33,6 @@ describe("brandTokens", () => {
     for (const color of COLORS) {
       const t = brandTokens(color, mode);
       const pairs: [string, string][] = [
-        [t["--primary-foreground"], t["--primary"]],
         [t["--accent-foreground"], t["--accent"]],
         // Colored text on each surface, plain and tinted as `bg-primary/5` to `bg-primary/15`.
         ...SURFACES[mode].flatMap((s) =>
@@ -43,6 +42,11 @@ describe("brandTokens", () => {
           ])
         ),
       ];
+      const ink = t["--primary-foreground"];
+      // White needs 3:1 on a fill; dark ink is only chosen where it reads far better.
+      if (contrast(ink, t["--primary"]) < (ink === "#ffffff" ? 3 : 4.5)) {
+        failures.push(`${color}: ${ink} on its fill`);
+      }
       for (const [text, on] of pairs) {
         if (contrast(text, on) < 4.5) failures.push(`${color}: ${text} on ${on}`);
       }
@@ -70,8 +74,15 @@ describe("brandTokens", () => {
     expect(brandTokens("#e11d48", "dark")["--primary"]).toBe("#e11d48");
   });
 
-  it("uses dark text on light fills", () => {
-    expect(brandTokens("#ffd400", "dark")["--primary-foreground"]).toBe("#0f172a");
+  it.each([
+    ["#e55325", "#ffffff"],
+    ["#e11d48", "#ffffff"],
+    ["#0097b2", "#ffffff"],
+    ["#ffd400", "#0f172a"],
+    ["#a3e635", "#0f172a"],
+  ])("writes on a %s fill in %s", (hero, ink) => {
+    expect(brandTokens(hero, "light")["--primary-foreground"]).toBe(ink);
+    expect(brandTokens(hero, "dark")["--primary-foreground"]).toBe(ink);
   });
 
   it("refuses anything but #rrggbb, so it can never carry CSS", () => {
