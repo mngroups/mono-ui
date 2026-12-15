@@ -6,6 +6,7 @@ export * from "./app-shell/app-shell.js";
 export * from "./app-shell/menu.js";
 export * from "./app-shell/mobile-bottom-nav.js";
 export type * from "./app-shell/types.js";
+export * from "./brand/brand-tokens.js";
 export { default as ChatInput } from "./chat-input/chat-input.js";
 export * from "./config/ui-config.js";
 export * from "./config/use-configured-today.js";

@@ -20,6 +20,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./brand": {
+      "types": "./dist/brand/brand-tokens.d.ts",
+      "import": "./dist/brand/brand-tokens.js"
+    },
     "./charts": {
       "types": "./dist/charts/index.d.ts",
       "import": "./dist/charts/index.js"

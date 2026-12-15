@@ -24,6 +24,9 @@
   --popover-foreground: #0f172a;
 
   --primary: var(--brand);
+  /* Coloured text (text-primary). Same as the fill unless an organization's hero colour
+     needs a darker or lighter shade to stay readable (brandTokens). */
+  --primary-text: var(--primary);
   --primary-foreground: white;
 
   --secondary: #f1f5f9;
@@ -80,6 +83,7 @@
   --popover-foreground: #f1f5f9;
 
   --primary: var(--brand-light);
+  --primary-text: var(--primary);
   --primary-foreground: #1e252e;
 
   --secondary: #2c3540;
@@ -122,6 +126,7 @@
   --color-foreground: var(--foreground);
 
   --color-primary: var(--primary);
+  --text-color-primary: var(--primary-text);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-strong: var(--primary-strong);
 
