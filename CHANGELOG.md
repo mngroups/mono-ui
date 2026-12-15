@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1 (2026-12-15)
+
+### Fixed
+
+* prefer white text on brand colored fills ([#19](https://github.com/mngroups/mono-ui/issues/19)) ([d7b2a3c](https://github.com/mngroups/mono-ui/commit/d7b2a3c33d23703af613b0a96e4f012d3b602a69))
+
 ## 0.4.0 (2026-12-15)
 
 ### Added
