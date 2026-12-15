@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 (2026-12-15)
+
+### Added
+
+* theme colors from one hero color ([#18](https://github.com/mngroups/mono-ui/issues/18)) ([4910415](https://github.com/mngroups/mono-ui/commit/491041582ee932cdad45d0ee722cf2f0f1589738))
+
 ## 0.3.8 (2026-12-14)
 
 ### Fixed
