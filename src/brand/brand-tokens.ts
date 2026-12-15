@@ -21,6 +21,11 @@ const HEX = /^#[0-9a-f]{6}$/;
 /** WCAG AA for normal text. */
 const MIN_CONTRAST = 4.5;
 /**
+ * WCAG AA for controls and large text. White on a fill only has to reach this: on orange or red
+ * the ratio favours dark ink, but people read white better there. The default teal sits at 3.5.
+ */
+const MIN_WHITE_ON_FILL = 3;
+/**
  * Fills (buttons, progress bars, the active tab's line) need to stand out from the surface, or a
  * navy brand vanishes in dark mode. Low enough that a yellow stays the brand's own yellow.
  */
@@ -61,9 +66,9 @@ export function contrast(a: string, b: string): number {
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 }
 
-/** White when it is readable, else the dark ink; pure black for the few mid tones neither fits. */
+/** White on every fill that can carry it; dark ink only on light ones such as yellow. */
 function textOn(fill: string): string {
-  return ["#ffffff", "#0f172a"].find((ink) => contrast(ink, fill) >= MIN_CONTRAST) ?? "#000000";
+  return contrast("#ffffff", fill) >= MIN_WHITE_ON_FILL ? "#ffffff" : "#0f172a";
 }
 
 /**
