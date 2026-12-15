@@ -120,7 +120,8 @@ export function DynamicModal({
             pinnedChrome
               ? "max-md:flex max-md:max-h-[92dvh] max-md:flex-col"
               : // Without pinned chrome the whole sheet scrolls, so a long form never hides its buttons.
-                "max-md:max-h-[92dvh] max-md:overflow-y-auto",
+                // vaul draws a 200%-high ::after below the sheet, which would scroll as blank space.
+                "max-md:max-h-[92dvh] max-md:overflow-y-auto max-md:after:hidden!",
             mobileFullHeight &&
               "max-md:top-0 max-md:max-h-none max-md:rounded-none max-md:pt-[calc(var(--safe-top)+0.75rem)]",
             "md:inset-0 md:flex md:items-center md:justify-center md:bg-transparent md:p-0"
