@@ -224,7 +224,7 @@ export function DynamicModal({
                     onClick={onConfirm}
                     disabled={loading || confirmDisabled}
                     className={cn(
-                      variant === "danger" && "bg-red-600 hover:bg-red-700",
+                      variant === "danger" && "bg-red-600 text-white hover:bg-red-700",
                       "w-full md:w-auto md:min-w-25"
                     )}
                   >

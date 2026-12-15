@@ -39,7 +39,7 @@ describe("brandTokens", () => {
         ...SURFACES[mode].flatMap((s) =>
           [0, 0.05, 0.1, 0.15].map((a): [string, string] => [
             t["--primary-text"],
-            over(color, s, a),
+            over(t["--primary"], s, a),
           ])
         ),
       ];
@@ -57,6 +57,17 @@ describe("brandTokens", () => {
       "--primary-text": "#0b1f4b",
       "--primary-foreground": "#ffffff",
     });
+  });
+
+  it("keeps fills visible when the colour would disappear into the page", () => {
+    for (const color of COLORS) {
+      for (const s of SURFACES.dark) {
+        expect(contrast(brandTokens(color, "dark")["--primary"], s)).toBeGreaterThanOrEqual(2);
+      }
+    }
+    expect(brandTokens("#0b1f4b", "dark")["--primary"]).not.toBe("#0b1f4b");
+    expect(brandTokens("#ffffff", "light")["--primary"]).not.toBe("#ffffff");
+    expect(brandTokens("#e11d48", "dark")["--primary"]).toBe("#e11d48");
   });
 
   it("uses dark text on light fills", () => {

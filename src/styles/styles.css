@@ -36,6 +36,7 @@
   --muted-foreground: #475569;
 
   --destructive: #dc2626;
+  --destructive-text: var(--destructive);
   --destructive-foreground: white;
 
   --accent: var(--brand-soft);
@@ -92,7 +93,9 @@
   --muted: #2c3540;
   --muted-foreground: #94a3b8;
 
-  --destructive: oklch(0.65 0.19 22);
+  /* White text needs the deeper red; red text on dark surfaces needs a lighter one. */
+  --destructive: #dc2626;
+  --destructive-text: #fca5a5;
   --destructive-foreground: white;
 
   --accent: var(--brand-soft);
@@ -137,6 +140,7 @@
   --color-accent-foreground: var(--accent-foreground);
 
   --color-destructive: var(--destructive);
+  --text-color-destructive: var(--destructive-text);
   --color-destructive-foreground: var(--destructive-foreground);
 
   --color-border: var(--border);

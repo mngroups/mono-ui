@@ -20,6 +20,11 @@ type Rgb = [number, number, number];
 const HEX = /^#[0-9a-f]{6}$/;
 /** WCAG AA for normal text. */
 const MIN_CONTRAST = 4.5;
+/**
+ * Fills (buttons, progress bars, the active tab's line) need to stand out from the surface, or a
+ * navy brand vanishes in dark mode. Low enough that a yellow stays the brand's own yellow.
+ */
+const MIN_FILL_CONTRAST: Record<ThemeMode, number> = { light: 1.25, dark: 2 };
 /** The strongest tint of the primary that components put coloured text on (`bg-primary/15`). */
 const MAX_TINT = 0.15;
 
@@ -33,11 +38,13 @@ const ACCENT_TINT: Record<ThemeMode, number> = { light: 0.1, dark: 0.18 };
 const parse = (hex: string) =>
   [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16)) as Rgb;
 
+const toHex = (rgb: number[]) =>
+  `#${rgb.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
+
 /** `share` of `color` over `base`. */
 function mix(color: string, base: string, share: number): string {
   const b = parse(base);
-  const mixed = parse(color).map((v, i) => Math.round(v * share + (b[i] as number) * (1 - share)));
-  return `#${mixed.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+  return toHex(parse(color).map((v, i) => v * share + (b[i] as number) * (1 - share)));
 }
 
 function luminance(hex: string): number {
@@ -59,18 +66,30 @@ function textOn(fill: string): string {
   return ["#ffffff", "#0f172a"].find((ink) => contrast(ink, fill) >= MIN_CONTRAST) ?? "#000000";
 }
 
-/** The hero colour moved toward `end` only as far as it takes to be readable on every surface. */
-function readable(hero: string, surfaces: string[], end: string): string {
-  let text = hero;
-  for (let share = 0.96; surfaces.some((s) => contrast(text, s) < MIN_CONTRAST); share -= 0.04) {
-    text = mix(hero, end, Math.max(share, 0));
+/**
+ * `color` moved `amount` (0 to 1) toward black or white. Lightening brightens the colour itself
+ * before it adds white, so a navy turns blue instead of grey.
+ */
+function shift(color: string, mode: ThemeMode, amount: number): string {
+  if (mode === "light") return mix("#000000", color, amount);
+  const rgb = parse(color);
+  const peak = Math.max(...rgb);
+  const vivid = peak === 0 ? color : toHex(rgb.map((v) => (v * 255) / peak));
+  return amount <= 0.5 ? mix(vivid, color, amount * 2) : mix("#ffffff", vivid, amount * 2 - 1);
+}
+
+/** The colour shifted only as far as it takes to reach `min` contrast on every surface. */
+function reach(color: string, surfaces: string[], mode: ThemeMode, min: number): string {
+  let result = color;
+  for (let amount = 0.02; surfaces.some((s) => contrast(result, s) < min); amount += 0.02) {
+    result = shift(color, mode, Math.min(amount, 1));
   }
-  return text;
+  return result;
 }
 
 /**
- * An organization's colours from its one hero colour. Fills use the colour exactly as given;
- * coloured text is darkened (light mode) or lightened (dark mode) until it reaches 4.5:1.
+ * An organization's colours from its one hero colour. Fills use the colour as given, unless it
+ * would disappear into the page (white in light mode, navy in dark mode). Coloured text is darkened (light mode) or lightened (dark mode) until it reaches 4.5:1.
  * Throws on anything but `#rrggbb`.
  */
 export function brandTokens(heroColor: string, mode: ThemeMode): BrandTokens {
@@ -78,16 +97,13 @@ export function brandTokens(heroColor: string, mode: ThemeMode): BrandTokens {
   if (!HEX.test(hero)) throw new TypeError("heroColor must be #rrggbb");
 
   const surfaces = SURFACES[mode];
-  const accent = mix(hero, surfaces[0] as string, ACCENT_TINT[mode]);
-  const tints = surfaces.map((s) => mix(hero, s, MAX_TINT));
-  const text = readable(
-    hero,
-    [...surfaces, ...tints, accent],
-    mode === "dark" ? "#ffffff" : "#000000"
-  );
+  const fill = reach(hero, surfaces, mode, MIN_FILL_CONTRAST[mode]);
+  const accent = mix(fill, surfaces[0] as string, ACCENT_TINT[mode]);
+  const tints = surfaces.map((s) => mix(fill, s, MAX_TINT));
+  const text = reach(hero, [...surfaces, ...tints, accent], mode, MIN_CONTRAST);
   return {
-    "--primary": hero,
-    "--primary-foreground": textOn(hero),
+    "--primary": fill,
+    "--primary-foreground": textOn(fill),
     "--primary-text": text,
     "--primary-strong": text,
     "--accent": accent,

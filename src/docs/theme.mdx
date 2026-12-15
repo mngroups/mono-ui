@@ -46,7 +46,7 @@ import { brandTokens } from "@mono/ui/brand";
 <html className={mode === "dark" ? "dark" : undefined} style={brandTokens("#e11d48", mode)}>
 ```
 
-Fills keep the exact colour. Coloured text (`text-primary` reads `--primary-text`) is darkened or lightened until it reaches 4.5:1, so any colour works.
+Fills keep the exact colour unless it would disappear into the page: a navy is brightened in dark mode, and white is darkened in light mode. Coloured text (`text-primary` reads `--primary-text`) is darkened or lightened until it reaches 4.5:1, so any colour works.
 
 ---
 
