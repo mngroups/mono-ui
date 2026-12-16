@@ -128,6 +128,9 @@ export function AppShell({
   const showBottomNav = tabs.length > 0 && (settingsOpen || onTabRoot || onSettingsPage);
   // A menu or account page that isn't a tab was reached from Pengaturan, so that tab stays marked.
   const settingsActive = settingsOpen || !tabs.some((item) => isRouteActive(item.href, pathname));
+  // The modern sidebar's 28px rounded corner would show the page color beside the bar,
+  // so the bar runs that far under the sidebar.
+  const barUnderSidebar = Boolean(headerActions) && appearance === "modern";
 
   return (
     <SidebarProvider
@@ -156,11 +159,19 @@ export function AppShell({
         appVersion={appVersion}
         appearance={appearance}
       />
-      <div className="relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-background">
+      <div
+        className={cn(
+          "relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-background",
+          barUnderSidebar && "md:-ml-7 md:pl-7"
+        )}
+      >
         {headerActions && (
           <header
             data-slot="app-shell-header"
-            className="shrink-0 border-b border-border bg-card pt-safe"
+            className={cn(
+              "shrink-0 border-b border-border bg-card pt-safe",
+              barUnderSidebar && "md:-ml-7"
+            )}
           >
             <div className="flex h-12 items-center justify-end gap-2 px-4 md:h-14 md:px-6">
               {headerActions}
