@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.2 (2026-12-16)
+
+### Fixed
+
+* top bar behind the sidebar corner and tooltips above the sidebar ([#20](https://github.com/mngroups/mono-ui/issues/20)) ([76cc181](https://github.com/mngroups/mono-ui/commit/76cc181e156aea4273dd55926defbc5e51def3e8))
+
 ## 0.4.1 (2026-12-15)
 
 ### Fixed
