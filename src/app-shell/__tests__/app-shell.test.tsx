@@ -491,6 +491,25 @@ describe("AppShell headerActions", () => {
   });
 });
 
+describe("AppShell top bar behind the sidebar", () => {
+  const bar = (appearance: "modern" | "default") => {
+    const { container } = renderShell({ appearance, headerActions: <span>Aksi</span> });
+    return container.querySelector('[data-slot="app-shell-header"]') as HTMLElement;
+  };
+
+  it("runs under the rounded sidebar corner", () => {
+    const header = bar("modern");
+    expect(header).toHaveClass("md:-ml-7");
+    expect(header.parentElement).toHaveClass("md:-ml-7", "md:pl-7");
+  });
+
+  it("starts at the edge of the square sidebar", () => {
+    const header = bar("default");
+    expect(header).not.toHaveClass("md:-ml-7");
+    expect(header.parentElement).not.toHaveClass("md:-ml-7");
+  });
+});
+
 describe("AppShell appearance", () => {
   it('keeps the square sidebar with appearance="default"', () => {
     const { container } = renderShell({ appearance: "default", user: { name: "Budi Santoso" } });

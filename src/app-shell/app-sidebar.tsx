@@ -38,9 +38,13 @@ const MODERN_LINK_ACTIVE =
 const MODERN_LINK_IDLE =
   "text-sidebar-foreground/80 hover:bg-primary/10 hover:text-primary [&_svg]:text-sidebar-foreground/60 hover:[&_svg]:text-primary";
 
-/** `modern`: rounded right corners, a soft shadow instead of the border, a faint brand wash. */
+/**
+ * `modern`: rounded right corners, a soft shadow instead of the border, a faint brand wash.
+ * The dark sidebar color is translucent, so the page color sits behind it and hides the top
+ * bar that runs under the corner.
+ */
 const MODERN_SIDEBAR =
-  "md:rounded-r-[28px] group-data-[side=left]:border-r-0 shadow-[6px_0_28px_rgba(15,23,42,0.08)] dark:shadow-[6px_0_28px_rgba(0,0,0,0.45)] [&>[data-slot=sidebar-inner]]:overflow-hidden [&>[data-slot=sidebar-inner]]:rounded-r-[28px] [&>[data-slot=sidebar-inner]]:bg-gradient-to-b [&>[data-slot=sidebar-inner]]:from-primary/[0.07] [&>[data-slot=sidebar-inner]]:via-sidebar [&>[data-slot=sidebar-inner]]:to-sidebar";
+  "bg-background md:rounded-r-[28px] group-data-[side=left]:border-r-0 shadow-[6px_0_28px_rgba(15,23,42,0.08)] dark:shadow-[6px_0_28px_rgba(0,0,0,0.45)] [&>[data-slot=sidebar-inner]]:overflow-hidden [&>[data-slot=sidebar-inner]]:rounded-r-[28px] [&>[data-slot=sidebar-inner]]:bg-gradient-to-b [&>[data-slot=sidebar-inner]]:from-primary/[0.07] [&>[data-slot=sidebar-inner]]:via-sidebar [&>[data-slot=sidebar-inner]]:to-sidebar";
 
 export type AppShellAppearance = "default" | "modern";
 
